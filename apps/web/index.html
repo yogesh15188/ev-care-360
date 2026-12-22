@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#101214" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F7F8FA" media="(prefers-color-scheme: light)" />
+    <meta name="description" content="EV Care 360 — Report. Track. Resolve. Complete electric vehicle care for owners, dealerships and manufacturers." />
+    <title>EV Care 360 — Report. Track. Resolve.</title>
+    <link rel="preload" as="image" href="/vehicles/hero-dark.jpg" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('evcare-theme');
+          if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      /* Critical inline styles so the splash paints before CSS loads */
+      #evcare-splash {
+        position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+        background: #f7f8fa; color: #101214; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        transition: opacity 220ms ease;
+      }
+      html.dark #evcare-splash { background: #0d0f12; color: #f4f6f8; }
+      html.splash-hide #evcare-splash { opacity: 0; pointer-events: none; }
+      #evcare-splash .splash-wordmark { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+      #evcare-splash .splash-tagline { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.55; }
+    </style>
+  </head>
+  <body class="h-full bg-background font-sans text-foreground antialiased">
+    <div id="root" class="h-full"></div>
+
+    <!-- Splash / brand identity: fades out the moment React mounts (no artificial delay) -->
+    <div id="evcare-splash" role="status" aria-label="EV Care 360 is loading">
+      <svg class="splash-mark" width="56" height="56" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect width="40" height="40" rx="11" fill="#101214" />
+        <path d="M28.6 12.6A12.2 12.2 0 1 0 28.6 27.4" stroke="#F4F6F8" stroke-width="2.6" stroke-linecap="round" />
+        <path d="M16.4 15.6 20.8 20l-4.4 4.4" stroke="#79A9FF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="27.6" cy="20" r="1.7" fill="#79A9FF" />
+      </svg>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+        <div class="splash-wordmark">EV Care 360</div>
+        <div class="splash-tagline">Report · Track · Resolve</div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+# dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# builds
+dist/
+build/
+.expo/
+.expo-shared/
+apps/mobile/android/
+apps/mobile/ios/
+*.tsbuildinfo
+
+# env & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.keystore
+*.jks
+google-services.json
+GoogleService-Info.plist
+apps/mobile/google-services.json
+apps/mobile/GoogleService-Info.plist
+
+# local tooling
+.DS_Store
+Thumbs.db
+*.log
+coverage/
+.freepi/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# supabase local
+supabase/.temp/
+supabase/.branches/
+supabase/.env.local
+
+# netlify local state
+.netlify/

@@ -1,0 +1,19 @@
+{
+  "name": "ev-care-360",
+  "private": true,
+  "version": "1.0.0",
+  "description": "EV Care 360 — Report. Track. Resolve. Electric Vehicle Complaint Management & Service Tracking Platform",
+  "scripts": {
+    "web:dev": "npm --prefix apps/web run dev",
+    "web:build": "npm --prefix apps/web run build",
+    "web:typecheck": "npm --prefix apps/web run typecheck",
+    "mobile:start": "npm --prefix apps/mobile run start",
+    "mobile:typecheck": "npm --prefix apps/mobile run typecheck",
+    "db:push": "supabase db push",
+    "db:reset": "supabase db reset",
+    "functions:serve": "supabase functions serve --env-file supabase/.env.local",
+    "install:all": "npm --prefix apps/web install && npm --prefix apps/mobile install",
+    "deploy:netlify": "node scripts/netlify-deploy.mjs apps/web/dist",
+    "web:preview": "npm --prefix apps/web run preview"
+  }
+}

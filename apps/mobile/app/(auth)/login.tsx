@@ -1,0 +1,190 @@
+import React, { useState } from 'react';
+import { View, Text, TextInput, Pressable, KeyboardAvoidingView, Platform, ScrollView, ActivityIndicator, Alert, Image } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
+import { Zap, Mail, Smartphone, ShieldCheck } from 'lucide-react-native';
+import { GoogleSignin, statusCodes } from '@react-native-google-signin/google-signin';
+import { signInWithEmail, registerWithEmail, sendPasswordReset, sendPhoneOtp, confirmPhoneOtp, signInWithGoogle } from '@/lib/firebase';
+import { isSupabaseConfigured } from '@/lib/supabase';
+import { useAuthStore, roleHome } from '@/lib/auth-store';
+import { Button, Label } from '@/components/ui';
+
+type Mode = 'email' | 'register' | 'otp' | 'forgot';
+
+export default function LoginScreen() {
+  const router = useRouter();
+  const refreshContext = useAuthStore((s) => s.refreshContext);
+  const [mode, setMode] = useState<Mode>('email');
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [phone, setPhone] = useState('');
+  const [otp, setOtp] = useState('');
+  const [confirmation, setConfirmation] = useState<Awaited<ReturnType<typeof sendPhoneOtp>> | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const finish = async () => {
+    await refreshContext();
+    const ctx = useAuthStore.getState().context;
+    router.replace(roleHome(ctx?.role) as never);
+  };
+
+  const run = async (fn: () => Promise<unknown>) => {
+    if (!isSupabaseConfigured) {
+      Alert.alert('Configuration needed', 'Set EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY in .env, then rebuild the dev client.');
+      return;
+    }
+    setBusy(true);
+    try {
+      await fn();
+      await finish();
+    } catch (e) {
+      Alert.alert('Sign in failed', e instanceof Error ? e.message : 'Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <SafeAreaView className="flex-1 bg-canvas">
+      <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled">
+          {/* Studio photograph header — first impression */}
+          <View style={{ height: 240, backgroundColor: '#0D0F12', overflow: 'hidden' }}>
+            <Image source={require('../../assets/vehicles/hero-dark.jpg')} style={{ position: 'absolute', width: '100%', height: '100%' }} resizeMode="cover" />
+            <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: 'rgba(10,12,14,0.42)' }} />
+            <View style={{ flex: 1, justifyContent: 'space-between', padding: 24, paddingTop: 44 }}>
+              <View className="flex-row items-center gap-2.5">
+                <View className="h-9 w-9 items-center justify-center rounded-[10px] bg-white/10">
+                  <Zap color="#79A9FF" size={20} />
+                </View>
+                <Text className="font-display text-[17px] text-white">EV Care 360</Text>
+              </View>
+              <View>
+                <Text className="font-display text-[26px] leading-8 text-white">Complete care for your electric vehicle.</Text>
+                <Text className="mt-1 font-sans text-xs text-slate-200">Report. Track. Resolve.</Text>
+              </View>
+            </View>
+          </View>
+
+          <View style={{ padding: 20, paddingBottom: 40 }}>
+          <View className="mb-4">
+            <Text className="font-display text-[22px] text-navy-900">Welcome back</Text>
+            <Text className="mt-1 font-sans text-sm leading-5 text-slate-500">
+              Sign in to raise EV complaints, track every service step and confirm resolutions.
+            </Text>
+          </View>
+
+          <View className="rounded-card border border-slate-200 bg-white p-5">
+            <View className="mb-5 flex-row gap-2">
+              {([
+                { key: 'email', label: 'Email' },
+                { key: 'otp', label: 'Mobile OTP' },
+                { key: 'register', label: 'Register' },
+              ] as const).map((t) => (
+                <Pressable key={t.key} onPress={() => setMode(t.key)} className={`flex-1 rounded-xl py-2.5 ${mode === t.key ? 'bg-electric-600' : 'bg-slate-100'}`}>
+                  <Text className={`text-center font-semibold text-sm ${mode === t.key ? 'text-white' : 'text-slate-600'}`}>{t.label}</Text>
+                </Pressable>
+              ))}
+            </View>
+
+            {(mode === 'email' || mode === 'register') && (
+              <>
+                {mode === 'register' && (
+                  <View className="mb-3">
+                    <Label>Full name</Label>
+                    <TextInput className="h-12 rounded-xl border border-slate-300 px-3 font-sans text-base text-navy-900" placeholder="e.g. Arjun Kumar" value={name} onChangeText={setName} />
+                  </View>
+                )}
+                <View className="mb-3">
+                  <Label>Email address</Label>
+                  <TextInput className="h-12 rounded-xl border border-slate-300 px-3 font-sans text-base text-navy-900" autoCapitalize="none" keyboardType="email-address" placeholder="you@example.com" value={email} onChangeText={setEmail} />
+                </View>
+                <View className="mb-2">
+                  <Label>Password</Label>
+                  <TextInput className="h-12 rounded-xl border border-slate-300 px-3 font-sans text-base text-navy-900" secureTextEntry placeholder="••••••••" value={password} onChangeText={setPassword} />
+                </View>
+                {mode === 'email' && (
+                  <Pressable onPress={() => setMode('forgot')} className="mb-4 self-end">
+                    <Text className="font-medium text-xs text-electric-600">Forgot password?</Text>
+                  </Pressable>
+                )}
+                <Button disabled={busy} onPress={() => run(() => (mode === 'email' ? signInWithEmail(email, password) : registerWithEmail(name, email, password)))}>
+                  {busy ? 'Please wait…' : mode === 'email' ? 'Sign in with email' : 'Create customer account'}
+                </Button>
+              </>
+            )}
+
+            {mode === 'forgot' && (
+              <>
+                <Label>Email address</Label>
+                <TextInput className="mb-4 h-12 rounded-xl border border-slate-300 px-3 font-sans text-base text-navy-900" autoCapitalize="none" keyboardType="email-address" placeholder="you@example.com" value={email} onChangeText={setEmail} />
+                <Button disabled={busy} onPress={() => run(async () => { await sendPasswordReset(email); Alert.alert('Reset email sent', 'Check your inbox for the password reset link.'); })}>Send reset link</Button>
+                <Pressable onPress={() => setMode('email')} className="mt-3 self-center"><Text className="text-sm text-slate-500">Back to sign in</Text></Pressable>
+              </>
+            )}
+
+            {mode === 'otp' && (
+              <>
+                <Label>Mobile number (with country code)</Label>
+                <TextInput className="mb-3 h-12 rounded-xl border border-slate-300 px-3 font-sans text-base text-navy-900" keyboardType="phone-pad" placeholder="+91 98765 43210" value={phone} onChangeText={setPhone} editable={!confirmation} />
+                {confirmation ? (
+                  <>
+                    <Label>Enter 6-digit OTP</Label>
+                    <TextInput className="mb-4 h-12 rounded-xl border border-slate-300 px-3 text-center font-mono text-lg tracking-widest text-navy-900" keyboardType="number-pad" maxLength={6} placeholder="••••••" value={otp} onChangeText={setOtp} />
+                    <Button disabled={busy} onPress={() => run(() => confirmPhoneOtp(confirmation, otp))}>{busy ? 'Verifying…' : 'Verify & sign in'}</Button>
+                  </>
+                ) : (
+                  <Button disabled={busy} onPress={() => run(async () => { const c = await sendPhoneOtp(phone.replace(/\s/g, '')); setConfirmation(c); })}>
+                    <View className="flex-row items-center gap-2">{busy ? <ActivityIndicator color="#fff" /> : <Smartphone color="#fff" size={16} />}<Text className="font-semibold text-[15px] text-white">Send OTP</Text></View>
+                  </Button>
+                )}
+              </>
+            )}
+
+            <View className="my-5 flex-row items-center gap-3">
+              <View className="h-px flex-1 bg-slate-200" />
+              <Text className="font-sans text-xs text-slate-400">or continue with</Text>
+              <View className="h-px flex-1 bg-slate-200" />
+            </View>
+
+            <Pressable
+              className="h-12 flex-row items-center justify-center gap-2 rounded-2xl border border-slate-300"
+              onPress={() =>
+                run(async () => {
+                  // Native Google Sign-In (dev build) → Firebase credential → Supabase ID token.
+                  GoogleSignin.configure({
+                    webClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID,
+                    iosClientId: process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID,
+                    offlineAccess: false,
+                  });
+                  await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
+                  try {
+                    const res = await GoogleSignin.signIn();
+                    const idToken = res.data?.idToken ?? (res as { idToken?: string }).idToken;
+                    if (!idToken) throw new Error('Google Sign-In did not return an ID token');
+                    await signInWithGoogle(idToken);
+                  } catch (err) {
+                    const code = (err as { code?: string }).code;
+                    if (code === statusCodes.SIGN_IN_CANCELLED) return;
+                    if (code === statusCodes.IN_PROGRESS) return;
+                    throw err;
+                  }
+                })
+              }
+            >
+              <Mail color="#0F172A" size={18} />
+              <Text className="font-semibold text-[15px] text-navy-900">Continue with Google</Text>
+            </Pressable>
+          </View>
+
+          <View className="mt-5 flex-row items-center justify-center gap-2">
+            <ShieldCheck color="#16794A" size={16} />
+            <Text className="font-sans text-xs text-slate-500">Protected by Firebase Auth · Roles enforced by Supabase RLS</Text>
+          </View>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
+  );
+}

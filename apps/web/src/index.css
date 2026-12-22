@@ -1,0 +1,308 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/manrope';
+@import '@fontsource/noto-sans-tamil/400.css';
+@import '@fontsource/noto-sans-tamil/600.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =============================================================================
+   EV Care 360 — Design tokens v2 (Premium Automotive Minimalism)
+   75% neutral surfaces · 15% contrasting type / structure · 10% brand & accents
+   ============================================================================= */
+@layer base {
+  :root {
+    /* Surfaces */
+    --background: 220 23% 97.5%;      /* Porcelain White #F7F8FA */
+    --foreground: 210 9% 7%;          /* Carbon Black #101214 */
+    --card: 0 0% 100%;                /* Pure White */
+    --card-foreground: 210 9% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 9% 7%;
+    --secondary: 216 23% 95%;
+    --secondary-foreground: 210 9% 7%;
+    --muted: 216 23% 95%;
+    --muted-foreground: 211 10% 45%;  /* Steel Grey #66717D */
+
+    /* Brand */
+    --primary: 221 79% 40%;           /* Deep Automotive Blue #1649B8 */
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 213 76% 95%;      /* Ice Blue #EAF1FC */
+    --accent: 213 76% 95%;
+    --accent-foreground: 221 79% 32%;
+    --ring: 221 79% 40%;
+
+    /* Status */
+    --destructive: 0 60% 49%;         /* Critical Red #C83232 */
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 69% 28%;           /* Success Green #16794A */
+    --success-foreground: 0 0% 100%;
+    --warning: 34 100% 33%;           /* Warning Amber #A65D00 */
+    --warning-foreground: 0 0% 100%;
+    --info: 219 71% 46%;              /* Information Blue #225CC7 */
+    --info-foreground: 0 0% 100%;
+
+    /* Lines & radii */
+    --border: 214 20% 90%;            /* Platinum Grey #E3E6EA */
+    --input: 213 15% 87%;
+    --radius: 0.75rem;                /* 12px base — cards 14px, buttons 10px, inputs 10px */
+
+    /* Charts (restrained, single-hue family + semantic accents) */
+    --chart-1: 221 79% 40%;           /* #1649B8 */
+    --chart-2: 219 71% 46%;           /* #225CC7 */
+    --chart-3: 152 69% 28%;           /* #16794A */
+    --chart-4: 34 100% 33%;           /* #A65D00 */
+    --chart-5: 0 60% 49%;             /* #C83232 */
+    --chart-6: 211 12% 45%;           /* graphite steel */
+
+    /* Sidebar (always charcoal — consistent admin chrome) */
+    --sidebar: 210 9% 7%;
+    --sidebar-foreground: 210 17% 92%;
+    --sidebar-muted: 211 11% 62%;
+
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: 216 13% 6%;         /* Obsidian Black #0D0F12 */
+    --foreground: 210 20% 96%;        /* Pearl White #F4F6F8 */
+    --card: 218 15% 10.5%;            /* Carbon Surface #171A1F */
+    --card-foreground: 210 20% 96%;
+    --popover: 218 15% 11.5%;
+    --popover-foreground: 210 20% 96%;
+    --secondary: 216 15% 15%;         /* #20242B */
+    --secondary-foreground: 210 20% 96%;
+    --muted: 216 15% 14.5%;
+    --muted-foreground: 214 11% 62%;  /* Titanium Grey #929BA8 */
+
+    --primary: 219 100% 74%;          /* Signature Blue #79A9FF */
+    --primary-foreground: 220 45% 9%;
+    --primary-soft: 219 40% 17%;
+    --accent: 216 18% 16%;
+    --accent-foreground: 219 100% 84%;
+    --ring: 219 100% 74%;
+
+    --destructive: 0 62% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 50% 44%;
+    --success-foreground: 0 0% 100%;
+    --warning: 34 72% 54%;
+    --warning-foreground: 220 40% 8%;
+    --info: 218 76% 65%;
+    --info-foreground: 220 45% 9%;
+
+    --border: 216 14% 19%;
+    --input: 216 14% 23%;
+
+    --chart-1: 219 100% 74%;
+    --chart-2: 219 70% 62%;
+    --chart-3: 152 50% 46%;
+    --chart-4: 34 72% 56%;
+    --chart-5: 0 64% 62%;
+    --chart-6: 214 15% 64%;
+
+    --sidebar: 216 16% 7%;
+    --sidebar-foreground: 210 20% 94%;
+    --sidebar-muted: 214 11% 60%;
+
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'ss01';
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    @apply bg-primary/20;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  input, select, textarea {
+    font-size: 16px;
+  }
+  @media (min-width: 640px) {
+    input, select, textarea { font-size: 14px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Cards: 12–14px radius, hairline border, soft natural shadow */
+  .surface {
+    @apply rounded-[14px] border border-border bg-card text-card-foreground shadow-soft;
+  }
+  .surface-flat {
+    @apply rounded-[14px] border border-border bg-card text-card-foreground;
+  }
+  .surface-studio {
+    @apply relative overflow-hidden rounded-[18px] border border-border;
+    background: linear-gradient(180deg, hsl(216 25% 96%) 0%, hsl(214 22% 92%) 62%, hsl(214 20% 88%) 100%);
+  }
+  .dark .surface-studio {
+    background: linear-gradient(180deg, #1e232b 0%, #171b21 58%, #12151a 100%);
+  }
+
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground;
+  }
+  .icon-tile {
+    @apply flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-primary/10 text-primary [&_svg]:size-[20px];
+  }
+
+  .reg-plate {
+    @apply inline-flex items-center rounded-[7px] border border-border bg-card px-2.5 py-1 font-semibold tabular-nums tracking-[0.14em] text-foreground;
+  }
+
+  .slider-dot {
+    @apply h-1.5 rounded-full bg-border transition-all duration-200;
+  }
+  .slider-dot-active {
+    @apply w-6 bg-primary;
+  }
+
+  .grid-bg {
+    @apply bg-grid-light bg-[size:32px_32px] dark:bg-grid-dark;
+  }
+
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 999px;
+  }
+
+  .skeleton {
+    @apply relative overflow-hidden rounded-[8px] bg-muted;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/60 to-transparent dark:via-white/5;
+  }
+
+  .link {
+    @apply font-medium text-primary underline-offset-4 transition-colors hover:underline;
+  }
+  .kbd {
+    @apply inline-flex h-5 min-w-5 items-center justify-center rounded border border-border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground;
+  }
+
+  /* Sidebar nav item */
+  .side-link {
+    @apply relative flex items-center gap-3 rounded-[10px] py-2.5 text-[13.5px] font-medium text-[hsl(var(--sidebar-muted))] transition-colors duration-150 hover:bg-white/[0.05] hover:text-[hsl(var(--sidebar-foreground))];
+  }
+  .side-link-active {
+    @apply bg-white/[0.08] text-white shadow-inner-line;
+  }
+  .side-link-active::before {
+    content: '';
+    @apply absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-primary;
+  }
+  .dark .side-link-active::before {
+    @apply bg-[#79A9FF];
+  }
+
+  /* Secondary surface used behind pricing/summary rows inside cards */
+  .well {
+    @apply rounded-[10px] border border-border/70 bg-muted/50;
+  }
+
+  .bg-hero-mesh {
+    background:
+      radial-gradient(60% 70% at 85% 0%, rgb(22 73 184 / 0.10) 0%, transparent 60%),
+      radial-gradient(40% 60% at 10% 100%, rgb(16 36 68 / 0.08) 0%, transparent 60%);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+  .touch-target { min-height: 44px; }
+  .safe-bottom { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+}
+
+/* =============================================================================
+   Splash (web) — instant paint, fades out as soon as React mounts. No artificial delay.
+   ============================================================================= */
+#evcare-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: #f7f8fa;
+  color: #101214;
+  transition: opacity 220ms ease;
+}
+html.dark #evcare-splash {
+  background: #0d0f12;
+  color: #f4f6f8;
+}
+#evcare-splash .splash-wordmark {
+  font-family: 'Manrope Variable', Manrope, 'Inter Variable', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+#evcare-splash .splash-tagline {
+  font-family: 'Inter Variable', Inter, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+#evcare-splash .splash-mark {
+  animation: splash-in 420ms cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+@keyframes splash-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+html.splash-hide #evcare-splash {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  #evcare-splash .splash-mark { animation: none; }
+}
