@@ -2,10 +2,11 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, Pressable, KeyboardAvoidingView, Platform, ScrollView, ActivityIndicator, Alert, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { Zap, Mail, Smartphone, ShieldCheck } from 'lucide-react-native';
+import { Zap, Mail, Smartphone, ShieldCheck, ArrowRight } from 'lucide-react-native';
 import { GoogleSignin, statusCodes } from '@react-native-google-signin/google-signin';
 import { signInWithEmail, registerWithEmail, sendPasswordReset, sendPhoneOtp, confirmPhoneOtp, signInWithGoogle } from '@/lib/firebase';
-import { isSupabaseConfigured } from '@/lib/supabase';
+import { isDemoMode, isSupabaseConfigured } from '@/lib/supabase';
+import { DEMO_ACCOUNTS, ROLE_TITLE } from '@/lib/demo';
 import { useAuthStore, roleHome } from '@/lib/auth-store';
 import { Button, Label } from '@/components/ui';
 
@@ -14,6 +15,7 @@ type Mode = 'email' | 'register' | 'otp' | 'forgot';
 export default function LoginScreen() {
   const router = useRouter();
   const refreshContext = useAuthStore((s) => s.refreshContext);
+  const signInDemo = useAuthStore((s) => s.signInDemo);
   const [mode, setMode] = useState<Mode>('email');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -22,6 +24,19 @@ export default function LoginScreen() {
   const [otp, setOtp] = useState('');
   const [confirmation, setConfirmation] = useState<Awaited<ReturnType<typeof sendPhoneOtp>> | null>(null);
   const [busy, setBusy] = useState(false);
+
+  const loginDemo = async (accountUid: string) => {
+    setBusy(true);
+    try {
+      await signInDemo(accountUid);
+      const ctx = useAuthStore.getState().context;
+      router.replace(roleHome(ctx?.role) as never);
+    } catch (e) {
+      Alert.alert('Demo sign-in failed', e instanceof Error ? e.message : 'Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const finish = async () => {
     await refreshContext();
@@ -76,6 +91,45 @@ export default function LoginScreen() {
           </View>
 
           <View className="rounded-card border border-slate-200 bg-white p-5">
+            {isDemoMode ? (
+              <View>
+                <View className="mb-3 self-start rounded-full bg-amber-100 px-3 py-1">
+                  <Text className="font-semibold text-[11px] uppercase tracking-wide text-amber-800">Demo workspace</Text>
+                </View>
+                <Text className="font-display text-[17px] text-navy-900">Continue as a demo account</Text>
+                <Text className="mt-1 font-sans text-xs leading-5 text-slate-500">
+                  Live backend keys are not configured in this build, so sign-in uses the offline seed data. Pick a role to explore the app.
+                </Text>
+                <View className="mt-4 gap-2.5">
+                  {DEMO_ACCOUNTS.map((a) => (
+                    <Pressable
+                      key={a.uid}
+                      disabled={busy}
+                      onPress={() => loginDemo(a.uid)}
+                      className="flex-row items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-3.5 py-3 active:bg-slate-100"
+                    >
+                      <View style={{ backgroundColor: a.accent, width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' }}>
+                        <Text style={{ color: '#FFFFFF', fontWeight: '700', fontSize: 13 }}>{a.full_name.split(' ').map((x) => x[0]).join('').slice(0, 2)}</Text>
+                      </View>
+                      <View style={{ flex: 1 }}>
+                        <View className="flex-row items-center gap-2">
+                          <Text className="font-semibold text-[14px] text-navy-900">{a.full_name}</Text>
+                          <View className="rounded-full bg-white px-2 py-0.5">
+                            <Text className="font-semibold text-[10px] uppercase tracking-wide text-slate-500">{ROLE_TITLE[a.role]}</Text>
+                          </View>
+                        </View>
+                        <Text className="mt-0.5 font-sans text-[11px] text-slate-500" numberOfLines={1}>{a.org_name}</Text>
+                      </View>
+                      <ArrowRight color="#94A3B8" size={18} />
+                    </Pressable>
+                  ))}
+                </View>
+                <Text className="mt-4 font-sans text-[11px] leading-4 text-slate-400">
+                  Email, mobile OTP and Google sign-in activate automatically once Supabase and a real google-services.json are configured.
+                </Text>
+              </View>
+            ) : (
+            <>
             <View className="mb-5 flex-row gap-2">
               {([
                 { key: 'email', label: 'Email' },
@@ -176,11 +230,13 @@ export default function LoginScreen() {
               <Mail color="#0F172A" size={18} />
               <Text className="font-semibold text-[15px] text-navy-900">Continue with Google</Text>
             </Pressable>
+            </>
+            )}
           </View>
 
           <View className="mt-5 flex-row items-center justify-center gap-2">
             <ShieldCheck color="#16794A" size={16} />
-            <Text className="font-sans text-xs text-slate-500">Protected by Firebase Auth · Roles enforced by Supabase RLS</Text>
+            <Text className="font-sans text-xs text-slate-500">{isDemoMode ? 'Demo workspace · offline seed · no backend required' : 'Protected by Firebase Auth · Roles enforced by Supabase RLS'}</Text>
           </View>
           </View>
         </ScrollView>

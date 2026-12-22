@@ -5,7 +5,12 @@ import auth from '@react-native-firebase/auth';
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
 const anonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '';
 
-export const isSupabaseConfigured = Boolean(url && anonKey);
+const looksPlaceholder = /YOUR-PROJECT|your-supabase|placeholder/i.test(url + anonKey) || !/^https:\/\/[a-z0-9-]+\.supabase\.(co|in)\/?$/i.test(url.trim());
+
+export const isSupabaseConfigured = Boolean(url && anonKey) && !looksPlaceholder && anonKey.length > 40;
+
+/** True when only placeholder backend settings are present: run the offline demo workspace. */
+export const isDemoMode = !isSupabaseConfigured;
 
 /**
  * Firebase Authentication is the identity provider.

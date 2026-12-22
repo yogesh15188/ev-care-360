@@ -5,7 +5,7 @@ import { Send, CheckCheck, MessageSquare } from 'lucide-react-native';
 import { useComplaint, useTimeline, useMessages, useSendMessage } from '@/lib/api';
 import { useAuthStore } from '@/lib/auth-store';
 import { Card, Body, StatusPill, PriorityPill, EmptyState } from '@/components/ui';
-import { supabase } from '@/lib/supabase';
+import { isDemoMode, supabase } from '@/lib/supabase';
 
 export default function ComplaintDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -19,7 +19,7 @@ export default function ComplaintDetailScreen() {
 
   // Realtime: new history rows and messages appear live.
   useEffect(() => {
-    if (!id) return;
+    if (!id || isDemoMode) return;
     const channel = supabase
       .channel(`complaint-${id}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'complaint_status_history', filter: `complaint_id=eq.${id}` }, () => void timeline.refetch())
@@ -29,9 +29,8 @@ export default function ComplaintDetailScreen() {
   }, [id]);
 
   useEffect(() => {
-    if (chat.data?.conversationId) {
-      void supabase.rpc('mark_conversation_read', { p_conversation_id: chat.data.conversationId });
-    }
+    if (isDemoMode || !chat.data?.conversationId) return;
+    void supabase.rpc('mark_conversation_read', { p_conversation_id: chat.data.conversationId });
   }, [chat.data?.conversationId, chat.data?.messages.length]);
 
   if (complaint.isLoading) return <View className="flex-1 items-center justify-center bg-canvas"><ActivityIndicator color="#2563EB" /></View>;

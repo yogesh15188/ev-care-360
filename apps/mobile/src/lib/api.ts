@@ -1,5 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { supabase } from './supabase';
+import { isDemoMode, supabase } from './supabase';
+import { useAuthStore } from './auth-store';
+import {
+  DEMO_BRANCHES, DEMO_CATEGORIES, DEMO_MODELS, DEMO_VARIANTS,
+  demoGetComplaint, demoGetMessages, demoGetNotifications, demoGetTimeline,
+  demoListComplaints, demoListVehicles, demoProfile, demoSendMessage, demoSubmitComplaint,
+} from './demo';
+
+const demoUid = () => useAuthStore.getState().uid;
 
 const uuid = () =>
   'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
@@ -51,6 +59,7 @@ export function useMyProfile() {
   return useQuery({
     queryKey: ['profile'],
     queryFn: async () => {
+      if (isDemoMode) return demoProfile(demoUid());
       const { data, error } = await supabase.from('profiles').select('*').maybeSingle();
       if (error) throw error;
       return data;
@@ -62,6 +71,7 @@ export function useVehicles() {
   return useQuery({
     queryKey: ['vehicles'],
     queryFn: async () => {
+      if (isDemoMode) return demoListVehicles(demoUid()) as unknown as Vehicle[];
       const { data, error } = await supabase
         .from('vehicles')
         .select('*, vehicle_models(name, slug), vehicle_variants(name)')
@@ -78,6 +88,7 @@ export function useCatalogue() {
   return useQuery({
     queryKey: ['catalogue'],
     queryFn: async () => {
+      if (isDemoMode) return { models: DEMO_MODELS, variants: DEMO_VARIANTS, categories: DEMO_CATEGORIES };
       const [models, variants, categories] = await Promise.all([
         supabase.from('vehicle_models').select('*').eq('is_active', true).order('sort_order'),
         supabase.from('vehicle_variants').select('*').eq('is_active', true).order('sort_order'),
@@ -95,6 +106,7 @@ export function useComplaints() {
   return useQuery({
     queryKey: ['complaints'],
     queryFn: async () => {
+      if (isDemoMode) return demoListComplaints(demoUid()) as unknown as ComplaintRow[];
       const { data, error } = await supabase
         .from('complaints')
         .select('*, complaints_categories:complaint_categories(name)')
@@ -111,6 +123,7 @@ export function useComplaint(id: string | undefined) {
     queryKey: ['complaint', id],
     enabled: Boolean(id),
     queryFn: async () => {
+      if (isDemoMode) return demoGetComplaint(demoUid(), id) as unknown as ComplaintRow | null;
       const { data, error } = await supabase
         .from('complaints')
         .select('*, complaints_categories:complaint_categories(name)')
@@ -127,6 +140,7 @@ export function useTimeline(id: string | undefined) {
     queryKey: ['timeline', id],
     enabled: Boolean(id),
     queryFn: async () => {
+      if (isDemoMode) return demoGetTimeline(demoUid(), id);
       const { data, error } = await supabase
         .from('complaint_status_history')
         .select('*')
@@ -143,6 +157,7 @@ export function useMessages(complaintId: string | undefined, scope: string) {
     queryKey: ['conversation', complaintId, scope],
     enabled: Boolean(complaintId),
     queryFn: async () => {
+      if (isDemoMode) return demoGetMessages(demoUid(), complaintId, scope);
       const { data: conv, error: convErr } = await supabase
         .from('conversations')
         .select('id')
@@ -166,6 +181,7 @@ export function useSendMessage(complaintId: string, scope: 'customer_dealership'
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (body: string) => {
+      if (isDemoMode) return demoSendMessage(demoUid(), complaintId, scope, body);
       const { data, error } = await supabase.rpc('send_message', {
         p_complaint_id: complaintId,
         p_scope: scope,
@@ -185,6 +201,7 @@ export function useNotifications() {
   return useQuery({
     queryKey: ['notifications'],
     queryFn: async () => {
+      if (isDemoMode) return demoGetNotifications(demoUid());
       const { data, error } = await supabase.from('notifications').select('*').order('created_at', { ascending: false }).limit(50);
       if (error) throw error;
       return data ?? [];
@@ -230,6 +247,10 @@ export function useSubmitComplaint() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async ({ payload, attachments }: { payload: ComplaintPayload; attachments: AttachmentPayload[] }) => {
+      if (isDemoMode) {
+        void attachments;
+        return demoSubmitComplaint(demoUid(), payload) as unknown as ComplaintRow;
+      }
       const { data, error } = await supabase.rpc('submit_complaint', { p_payload: payload, p_attachments: attachments });
       if (error) throw error;
       return data as unknown as ComplaintRow;
@@ -244,6 +265,7 @@ export function useRequestBranch() {
   return useQuery({
     queryKey: ['branches'],
     queryFn: async () => {
+      if (isDemoMode) return DEMO_BRANCHES;
       const { data, error } = await supabase
         .from('branches')
         .select('id, name, city, district, state, phone, dealership_id, dealerships(name)')
