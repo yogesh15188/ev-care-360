@@ -8,32 +8,35 @@
 @tailwind utilities;
 
 /* =============================================================================
-   EV Care 360 — Design tokens v2 (Premium Automotive Minimalism)
-   75% neutral surfaces · 15% contrasting type / structure · 10% brand & accents
+   EV Care 360 — Design tokens v3 (Yellow · White · Carbon)
+   Premium automotive yellow (#F5B800 light / #FFD24A dark) on pure white and
+   carbon surfaces. Status colours remain semantic: success green, amber warning,
+   critical red, information blue. The sidebar follows the active theme.
    ============================================================================= */
 @layer base {
   :root {
-    /* Surfaces */
-    --background: 220 23% 97.5%;      /* Porcelain White #F7F8FA */
+    /* Surfaces — white */
+    --background: 0 0% 100%;          /* Pure White #FFFFFF */
     --foreground: 210 9% 7%;          /* Carbon Black #101214 */
     --card: 0 0% 100%;                /* Pure White */
     --card-foreground: 210 9% 7%;
     --popover: 0 0% 100%;
     --popover-foreground: 210 9% 7%;
-    --secondary: 216 23% 95%;
+    --secondary: 45 20% 95%;          /* Warm porcelain #F5F3EF */
     --secondary-foreground: 210 9% 7%;
-    --muted: 216 23% 95%;
-    --muted-foreground: 211 10% 45%;  /* Steel Grey #66717D */
+    --muted: 45 20% 95%;
+    --muted-foreground: 40 6% 42%;    /* Warm steel #726C64 */
 
-    /* Brand */
-    --primary: 221 79% 40%;           /* Deep Automotive Blue #1649B8 */
-    --primary-foreground: 0 0% 100%;
-    --primary-soft: 213 76% 95%;      /* Ice Blue #EAF1FC */
-    --accent: 213 76% 95%;
-    --accent-foreground: 221 79% 32%;
-    --ring: 221 79% 40%;
+    /* Brand — automotive yellow */
+    --primary: 45 96% 48%;            /* Automotive Yellow #F5B800 */
+    --primary-foreground: 210 9% 7%;  /* Carbon text on yellow (high contrast) */
+    --primary-soft: 46 100% 92%;      /* Soft yellow tint #FFF6DE */
+    --primary-ink: 36 92% 30%;        /* Accessible amber for text/icons on white */
+    --accent: 46 100% 90%;
+    --accent-foreground: 36 92% 24%;
+    --ring: 45 96% 45%;
 
-    /* Status */
+    /* Status (semantic — unchanged) */
     --destructive: 0 60% 49%;         /* Critical Red #C83232 */
     --destructive-foreground: 0 0% 100%;
     --success: 152 69% 28%;           /* Success Green #16794A */
@@ -44,22 +47,28 @@
     --info-foreground: 0 0% 100%;
 
     /* Lines & radii */
-    --border: 214 20% 90%;            /* Platinum Grey #E3E6EA */
-    --input: 213 15% 87%;
-    --radius: 0.75rem;                /* 12px base — cards 14px, buttons 10px, inputs 10px */
+    --border: 45 12% 89%;             /* Warm platinum #E7E4DD */
+    --input: 45 10% 84%;
+    --radius: 0.75rem;
 
-    /* Charts (restrained, single-hue family + semantic accents) */
-    --chart-1: 221 79% 40%;           /* #1649B8 */
-    --chart-2: 219 71% 46%;           /* #225CC7 */
+    /* Charts — yellow-led, restrained */
+    --chart-1: 45 96% 48%;            /* #F5B800 */
+    --chart-2: 32 88% 44%;            /* #D97706 */
     --chart-3: 152 69% 28%;           /* #16794A */
-    --chart-4: 34 100% 33%;           /* #A65D00 */
+    --chart-4: 219 71% 46%;           /* #225CC7 */
     --chart-5: 0 60% 49%;             /* #C83232 */
-    --chart-6: 211 12% 45%;           /* graphite steel */
+    --chart-6: 40 8% 45%;             /* warm graphite */
 
-    /* Sidebar (always charcoal — consistent admin chrome) */
-    --sidebar: 210 9% 7%;
-    --sidebar-foreground: 210 17% 92%;
-    --sidebar-muted: 211 11% 62%;
+    /* Sidebar — light theme: white panel (follows the theme) */
+    --sidebar: #ffffff;
+    --sidebar-foreground: #101214;
+    --sidebar-muted: #6f6a62;
+    --sidebar-border: #e7e4dd;
+    --sidebar-hover: #f5f3ef;
+    --sidebar-active-bg: #fff1c2;
+    --sidebar-active-fg: #101214;
+    --sidebar-card: #f8f7f4;
+    --sidebar-chip: #f1efe9;
 
     color-scheme: light;
   }
@@ -71,17 +80,18 @@
     --card-foreground: 210 20% 96%;
     --popover: 218 15% 11.5%;
     --popover-foreground: 210 20% 96%;
-    --secondary: 216 15% 15%;         /* #20242B */
+    --secondary: 216 15% 15%;
     --secondary-foreground: 210 20% 96%;
     --muted: 216 15% 14.5%;
     --muted-foreground: 214 11% 62%;  /* Titanium Grey #929BA8 */
 
-    --primary: 219 100% 74%;          /* Signature Blue #79A9FF */
-    --primary-foreground: 220 45% 9%;
-    --primary-soft: 219 40% 17%;
-    --accent: 216 18% 16%;
-    --accent-foreground: 219 100% 84%;
-    --ring: 219 100% 74%;
+    --primary: 45 100% 64%;           /* Signature Yellow #FFD24A */
+    --primary-foreground: 220 40% 8%;
+    --primary-soft: 45 45% 15%;
+    --primary-ink: 45 100% 66%;
+    --accent: 45 25% 15%;
+    --accent-foreground: 45 100% 78%;
+    --ring: 45 100% 60%;
 
     --destructive: 0 62% 58%;
     --destructive-foreground: 0 0% 100%;
@@ -95,16 +105,23 @@
     --border: 216 14% 19%;
     --input: 216 14% 23%;
 
-    --chart-1: 219 100% 74%;
-    --chart-2: 219 70% 62%;
+    --chart-1: 45 100% 62%;
+    --chart-2: 32 86% 60%;
     --chart-3: 152 50% 46%;
-    --chart-4: 34 72% 56%;
+    --chart-4: 218 76% 65%;
     --chart-5: 0 64% 62%;
     --chart-6: 214 15% 64%;
 
-    --sidebar: 216 16% 7%;
-    --sidebar-foreground: 210 20% 94%;
-    --sidebar-muted: 214 11% 60%;
+    /* Sidebar — dark theme: obsidian panel (follows the theme) */
+    --sidebar: #0d0f12;
+    --sidebar-foreground: #f4f6f8;
+    --sidebar-muted: #9aa2ad;
+    --sidebar-border: rgba(255, 255, 255, 0.08);
+    --sidebar-hover: rgba(255, 255, 255, 0.05);
+    --sidebar-active-bg: rgba(255, 210, 74, 0.16);
+    --sidebar-active-fg: #ffffff;
+    --sidebar-card: rgba(255, 255, 255, 0.04);
+    --sidebar-chip: rgba(255, 255, 255, 0.07);
 
     color-scheme: dark;
   }
@@ -131,7 +148,7 @@
   }
 
   ::selection {
-    @apply bg-primary/20;
+    @apply bg-primary/25;
   }
 
   *:focus-visible {
@@ -158,7 +175,6 @@
 }
 
 @layer components {
-  /* Cards: 12–14px radius, hairline border, soft natural shadow */
   .surface {
     @apply rounded-[14px] border border-border bg-card text-card-foreground shadow-soft;
   }
@@ -167,7 +183,7 @@
   }
   .surface-studio {
     @apply relative overflow-hidden rounded-[18px] border border-border;
-    background: linear-gradient(180deg, hsl(216 25% 96%) 0%, hsl(214 22% 92%) 62%, hsl(214 20% 88%) 100%);
+    background: linear-gradient(180deg, hsl(45 18% 96%) 0%, hsl(45 12% 92%) 62%, hsl(45 10% 88%) 100%);
   }
   .dark .surface-studio {
     background: linear-gradient(180deg, #1e232b 0%, #171b21 58%, #12151a 100%);
@@ -177,7 +193,8 @@
     @apply text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground;
   }
   .icon-tile {
-    @apply flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-primary/10 text-primary [&_svg]:size-[20px];
+    @apply flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-primary/10 [&_svg]:size-[20px];
+    color: hsl(var(--primary-ink));
   }
 
   .reg-plate {
@@ -217,36 +234,64 @@
   }
 
   .link {
-    @apply font-medium text-primary underline-offset-4 transition-colors hover:underline;
+    font-weight: 500;
+    color: hsl(var(--primary-ink));
+    text-underline-offset: 4px;
+    transition: color 150ms ease;
   }
+  .link:hover { text-decoration: underline; }
+
   .kbd {
     @apply inline-flex h-5 min-w-5 items-center justify-center rounded border border-border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground;
   }
 
-  /* Sidebar nav item */
+  /* ---------------------------------------------------------------- Sidebar
+     Theme-aware: white in light mode, obsidian in dark mode. */
+  .side-panel {
+    background: var(--sidebar);
+    color: var(--sidebar-foreground);
+    border-right: 1px solid var(--sidebar-border);
+  }
+  .side-border { border-color: var(--sidebar-border); }
+  .side-card {
+    background: var(--sidebar-card);
+    border: 1px solid var(--sidebar-border);
+  }
+  .side-chip {
+    background: var(--sidebar-chip);
+    border: 1px solid var(--sidebar-border);
+    color: var(--sidebar-muted);
+  }
+  .side-muted { color: var(--sidebar-muted); }
   .side-link {
-    @apply relative flex items-center gap-3 rounded-[10px] py-2.5 text-[13.5px] font-medium text-[hsl(var(--sidebar-muted))] transition-colors duration-150 hover:bg-white/[0.05] hover:text-[hsl(var(--sidebar-foreground))];
+    @apply relative flex items-center gap-3 rounded-[10px] py-2.5 text-[13.5px] font-medium transition-colors duration-150;
+    color: var(--sidebar-muted);
+  }
+  .side-link:hover {
+    background: var(--sidebar-hover);
+    color: var(--sidebar-foreground);
   }
   .side-link-active {
-    @apply bg-white/[0.08] text-white shadow-inner-line;
+    background: var(--sidebar-active-bg);
+    color: var(--sidebar-active-fg);
+  }
+  .side-link-active:hover {
+    background: var(--sidebar-active-bg);
+    color: var(--sidebar-active-fg);
   }
   .side-link-active::before {
     content: '';
     @apply absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-primary;
   }
-  .dark .side-link-active::before {
-    @apply bg-[#79A9FF];
-  }
 
-  /* Secondary surface used behind pricing/summary rows inside cards */
   .well {
     @apply rounded-[10px] border border-border/70 bg-muted/50;
   }
 
   .bg-hero-mesh {
     background:
-      radial-gradient(60% 70% at 85% 0%, rgb(22 73 184 / 0.10) 0%, transparent 60%),
-      radial-gradient(40% 60% at 10% 100%, rgb(16 36 68 / 0.08) 0%, transparent 60%);
+      radial-gradient(60% 70% at 85% 0%, rgb(245 184 0 / 0.10) 0%, transparent 60%),
+      radial-gradient(40% 60% at 10% 100%, rgb(16 18 20 / 0.05) 0%, transparent 60%);
   }
 }
 
@@ -256,6 +301,12 @@
   .tabular-nums { font-variant-numeric: tabular-nums; }
   .touch-target { min-height: 44px; }
   .safe-bottom { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+
+  /* Accessible brand text: deep amber on white surfaces, signature yellow on dark.
+     Yellow fills (bg-primary) keep carbon text via --primary-foreground. */
+  .text-primary { color: hsl(var(--primary-ink)); }
+  .hover\:text-primary:hover { color: hsl(var(--primary-ink)); }
+  .group:hover .group-hover\:text-primary { color: hsl(var(--primary-ink)); }
 }
 
 /* =============================================================================
@@ -270,7 +321,7 @@
   align-items: center;
   justify-content: center;
   gap: 14px;
-  background: #f7f8fa;
+  background: #ffffff;
   color: #101214;
   transition: opacity 220ms ease;
 }

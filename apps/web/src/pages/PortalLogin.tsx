@@ -284,13 +284,13 @@ export default function PortalLogin({ portalKey }: { portalKey: string }) {
             </span>
           </div>
           <div className="max-w-[560px] rounded-[18px] border border-white/10 bg-[#0A0C0E]/88 p-7 backdrop-blur-md">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#79A9FF]">{portal.label} · EV Care 360</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FFD24A]">{portal.label} · EV Care 360</p>
             <h1 className="mt-3 font-display text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] text-white xl:text-[40px]">{portal.heading}</h1>
             <p className="mt-3 text-[14.5px] leading-relaxed text-white/65">{portal.blurb}</p>
             <ul className="mt-6 space-y-2.5">
               {portal.bullets.map((b) => (
                 <li key={b} className="flex items-center gap-2.5 text-[13px] text-white/80">
-                  <CheckCircle2 className="size-3.5 shrink-0 text-[#79A9FF]" /> {b}
+                  <CheckCircle2 className="size-3.5 shrink-0 text-[#FFD24A]" /> {b}
                 </li>
               ))}
             </ul>

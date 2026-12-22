@@ -13,6 +13,7 @@ import NotificationsPage from '@/pages/Notifications';
 import SettingsPage from '@/pages/Settings';
 import CustomerHome from '@/features/customer/Home';
 import CustomerVehicles from '@/features/customer/Vehicles';
+import VehicleShop from '@/features/customer/Shop';
 import RaiseWizard from '@/features/customer/RaiseWizard';
 import Emergency from '@/features/customer/Emergency';
 import CustomerProfile from '@/features/customer/Profile';
@@ -133,6 +134,7 @@ export default function App() {
         {/* Customer */}
         <Route path="home" element={<RequireRole roles={['customer']}><CustomerHome /></RequireRole>} />
         <Route path="vehicles" element={<RequireRole roles={['customer']}><CustomerVehicles /></RequireRole>} />
+        <Route path="shop" element={<RequireRole roles={['customer']}><VehicleShop /></RequireRole>} />
         <Route path="raise" element={<RequireRole roles={['customer']}><RaiseWizard /></RequireRole>} />
         <Route path="emergency" element={<RequireRole roles={['customer']}><Emergency /></RequireRole>} />
         <Route path="profile" element={<RequireRole roles={['customer']}><CustomerProfile /></RequireRole>} />

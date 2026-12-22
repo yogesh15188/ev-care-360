@@ -21,17 +21,24 @@ export function useNow(intervalMs = 30000) {
    an open "C" (Care) completed by a mobility chevron and a 360° orbital dot.
    ========================================================================== */
 export function BrandMark({ className, size = 36, tone = 'auto' }: { className?: string; size?: number; tone?: 'auto' | 'onDark' | 'plain' }) {
-  const dark = tone === 'onDark';
-  const bg = tone === 'plain' ? 'transparent' : dark ? 'rgba(255,255,255,0.09)' : '#101214';
-  const stroke = dark || !bg || bg === '#101214' ? '#F4F6F8' : '#101214';
-  const accent = dark ? '#79A9FF' : bg === '#101214' ? '#79A9FF' : '#1649B8';
+  const onDark = tone === 'onDark';
+  const plain = tone === 'plain';
   return (
-    <svg width={size} height={size} viewBox="0 0 40 40" fill="none" className={cn('shrink-0', className)} aria-hidden>
-      {bg !== 'transparent' && <rect width="40" height="40" rx="11" fill={bg} />}
-      <path d="M28.4 12.8A12 12 0 1 0 28.4 27.2" stroke={stroke} strokeWidth="2.5" strokeLinecap="round" />
-      <path d="M16.4 15.5 20.9 20l-4.5 4.5" stroke={accent} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="27.6" cy="20" r="1.7" fill={accent} />
-    </svg>
+    <span
+      className={cn(
+        'inline-flex shrink-0 items-center justify-center overflow-hidden',
+        plain ? 'bg-transparent' : onDark ? 'bg-white/[0.10]' : 'bg-[#101214] dark:bg-[#20242B]',
+        className,
+      )}
+      style={{ width: size, height: size, borderRadius: Math.round(size * 0.28) }}
+      aria-hidden
+    >
+      <svg width={size * 0.74} height={size * 0.74} viewBox="0 0 40 40" fill="none">
+        <path d="M28.4 12.8A12 12 0 1 0 28.4 27.2" stroke={plain ? 'currentColor' : '#F4F6F8'} strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M16.4 15.5 20.9 20l-4.5 4.5" stroke={plain ? 'currentColor' : onDark ? '#FFD24A' : undefined} className={plain || onDark ? undefined : 'stroke-[#F5B800] dark:stroke-[#FFD24A]'} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="27.6" cy="20" r="1.7" fill={plain ? 'currentColor' : onDark ? '#FFD24A' : undefined} className={plain || onDark ? undefined : 'fill-[#F5B800] dark:fill-[#FFD24A]'} />
+      </svg>
+    </span>
   );
 }
 
@@ -42,7 +49,7 @@ export function Logo({ compact = false, className, onDark = false }: { compact?:
       {!compact && (
         <span className="flex flex-col leading-none">
           <span className={cn('font-display text-[17px] font-semibold tracking-[-0.025em]', onDark ? 'text-white' : 'text-foreground')}>
-            EV Care <span className={onDark ? 'text-[#79A9FF]' : 'text-primary'}>360</span>
+            EV Care <span className={onDark ? 'text-[#FFD24A]' : 'text-primary'}>360</span>
           </span>
           <span className={cn('mt-1 text-[8.5px] font-semibold uppercase tracking-[0.18em]', onDark ? 'text-white/45' : 'text-muted-foreground')}>Report · Track · Resolve</span>
         </span>
@@ -56,7 +63,7 @@ export function Logo({ compact = false, className, onDark = false }: { compact?:
    ========================================================================== */
 const DOT_BY_TONE: Record<string, string> = {
   slate: 'bg-slate-400',
-  blue: 'bg-[hsl(var(--primary))]',
+  blue: 'bg-blue-500',
   cyan: 'bg-[hsl(var(--info))]',
   amber: 'bg-[hsl(var(--warning))]',
   red: 'bg-[hsl(var(--destructive))]',

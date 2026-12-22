@@ -71,7 +71,7 @@ export default function Login() {
           <div className="relative overflow-hidden rounded-[20px] border border-border bg-[#EEF1F5] dark:bg-[#1E232B]">
             <img src="/vehicles/hero-dark.jpg" alt="Electric SUV in a studio" className="aspect-[4/3] w-full object-cover" width={1920} height={1084} fetchPriority="high" />
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0A0C0E] via-[#0A0C0E]/60 to-transparent p-7 pt-16">
-              <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#79A9FF]">One journey, four workspaces</p>
+              <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-[#FFD24A]">One journey, four workspaces</p>
               <h1 className="mt-2 max-w-sm font-display text-[28px] font-semibold leading-[1.1] tracking-[-0.03em] text-white">Choose the workspace you belong to.</h1>
               <p className="mt-2 max-w-sm text-[13.5px] leading-relaxed text-white/65">Each portal has its own sign-in, navigation and permissions. Your account role decides which doors open.</p>
             </div>

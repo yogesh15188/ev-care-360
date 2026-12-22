@@ -51,7 +51,6 @@ export default function CustomerVehicles() {
   const addVehicleDocument = useAppStore((s) => s.addVehicleDocument);
 
   const [addOpen, setAddOpen] = React.useState(false);
-  const [editing, setEditing] = React.useState<Vehicle | null>(null);
   const [detail, setDetail] = React.useState<string | null>(null);
   const [form, setForm] = React.useState<FormState>(EMPTY_FORM);
   const [errors, setErrors] = React.useState<Record<string, string>>({});
@@ -76,38 +75,6 @@ export default function CustomerVehicles() {
     setForm({ ...EMPTY_FORM, is_primary: vehicles.length === 0 });
     setErrors({});
     setFiles([]);
-    setEditing(null);
-    setAddOpen(true);
-  };
-
-  const openEdit = (v: Vehicle) => {
-    setForm({
-      ...EMPTY_FORM,
-      model_id: v.model_id,
-      variant_id: v.variant_id ?? '',
-      registration_number: v.registration_number,
-      chassis_number: v.chassis_number ?? '',
-      motor_number: v.motor_number ?? '',
-      battery_serial_number: v.battery_serial_number ?? '',
-      battery_capacity_kwh: v.battery_capacity_kwh != null ? String(v.battery_capacity_kwh) : '',
-      manufacturing_year: v.manufacturing_year ? String(v.manufacturing_year) : '',
-      purchase_date: toDateInput(v.purchase_date),
-      registration_date: toDateInput(v.registration_date),
-      colour: v.colour ?? '',
-      odometer_km: String(v.odometer_km),
-      selling_dealership_id: v.selling_dealership_id ?? '',
-      preferred_branch_id: v.preferred_branch_id ?? '',
-      warranty_status: v.warranty_status,
-      warranty_expiry_date: toDateInput(v.warranty_expiry_date),
-      insurance_provider: v.insurance_provider ?? '',
-      insurance_policy_number: v.insurance_policy_number ?? '',
-      insurance_expiry_date: toDateInput(v.insurance_expiry_date),
-      previous_service_history: v.previous_service_history ?? '',
-      is_primary: v.is_primary,
-    });
-    setErrors({});
-    setFiles([]);
-    setEditing(v);
     setAddOpen(true);
   };
 
@@ -150,19 +117,8 @@ export default function CustomerVehicles() {
       is_primary: form.is_primary,
     };
     try {
-      if (editing) {
-        updateVehicle(editing.id, {
-          ...payload,
-          variant_id: payload.variant_id,
-          chassis_number: payload.chassis_number,
-          odometer_km: payload.odometer_km ?? editing.odometer_km,
-          battery_capacity_kwh: payload.battery_capacity_kwh ?? null,
-        });
-        toast.success('Vehicle updated');
-      } else {
-        const created = addVehicle(payload, files.map((f) => ({ doc_type: f.docType, file_name: f.name, size_bytes: f.size, mime_type: f.type || 'application/octet-stream' })));
-        toast.success(`${formatRegistration(created.registration_number)} added to your garage`);
-      }
+      const created = addVehicle(payload, files.map((f) => ({ doc_type: f.docType, file_name: f.name, size_bytes: f.size, mime_type: f.type || 'application/octet-stream' })));
+      toast.success(`${formatRegistration(created.registration_number)} added to your garage`);
       setAddOpen(false);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Unable to save vehicle');
@@ -193,7 +149,6 @@ export default function CustomerVehicles() {
               <VehicleCard vehicle={v} onClick={() => setDetail(v.id)} />
               <div className="flex flex-wrap gap-2">
                 <Button size="sm" variant="outline" onClick={() => setDetail(v.id)}><FileText /> Details & documents</Button>
-                <Button size="sm" variant="ghost" onClick={() => openEdit(v)}>Edit</Button>
                 {!v.is_primary && (
                   <Button size="sm" variant="ghost" onClick={() => { updateVehicle(v.id, { is_primary: true }); toast.success('Primary vehicle updated'); }}>
                     <Star /> Make primary
@@ -220,11 +175,11 @@ export default function CustomerVehicles() {
         <p className="mt-1">Registration numbers are validated against Indian formats and stored in canonical form. A registration number can be verified only once across the platform; dealerships or platform administrators verify the RC and invoice you upload. Demo: vehicles you add start as "Unverified".</p>
       </div>
 
-      {/* ------------------------------------------------ Add / edit dialog */}
+      {/* ------------------------------------------------ Add vehicle dialog */}
       <Dialog open={addOpen} onOpenChange={setAddOpen}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>{editing ? 'Edit vehicle' : 'Add a vehicle'}</DialogTitle>
+            <DialogTitle>Add a vehicle</DialogTitle>
             <DialogDescription>All technical fields are optional where information is not available to you.</DialogDescription>
           </DialogHeader>
           <DialogBody>
@@ -339,8 +294,7 @@ export default function CustomerVehicles() {
                 </div>
               </div>
 
-              {!editing && (
-                <div>
+              <div>
                   <p className="mb-3 text-xs font-bold uppercase tracking-wider text-muted-foreground">Documents (optional)</p>
                   <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-border bg-muted/30 px-4 py-6 text-center transition-colors hover:border-primary/40 hover:bg-primary/[0.03]">
                     <Upload className="size-5 text-primary" />
@@ -380,7 +334,6 @@ export default function CustomerVehicles() {
                     </ul>
                   )}
                 </div>
-              )}
 
               <label className="flex items-center gap-2.5 text-sm">
                 <input type="checkbox" className="size-4 accent-primary" checked={form.is_primary} onChange={(e) => set('is_primary', e.target.checked)} />
@@ -390,7 +343,7 @@ export default function CustomerVehicles() {
           </DialogBody>
           <DialogFooter>
             <Button variant="outline" onClick={() => setAddOpen(false)}>Cancel</Button>
-            <Button onClick={submit}>{editing ? 'Save changes' : 'Add vehicle'}</Button>
+            <Button onClick={submit}>Add vehicle</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -508,7 +461,6 @@ export default function CustomerVehicles() {
               </DialogBody>
               <DialogFooter>
                 <Button variant="outline" onClick={() => setDetail(null)}>Close</Button>
-                <Button onClick={() => { setDetail(null); openEdit(detailVehicle); }}>Edit vehicle</Button>
               </DialogFooter>
             </>
           )}

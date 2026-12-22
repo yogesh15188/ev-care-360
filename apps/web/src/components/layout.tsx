@@ -27,6 +27,7 @@ interface NavItem {
 const NAV: Record<Role, NavItem[]> = {
   customer: [
     { to: '/app/home', labelKey: 'nav.home', icon: <Home />, end: true },
+    { to: '/app/shop', labelKey: 'nav.shop', icon: <Store /> },
     { to: '/app/vehicles', labelKey: 'nav.vehicles', icon: <Car /> },
     { to: '/app/raise', labelKey: 'nav.raise', icon: <PlusCircle /> },
     { to: '/app/complaints', labelKey: 'nav.track', icon: <ClipboardList /> },
@@ -145,8 +146,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen overflow-x-hidden bg-background">
-      {/* Charcoal sidebar — full on laptop/desktop, compact icon rail on tablets */}
-      <aside className="fixed inset-y-0 left-0 z-40 hidden flex-col bg-[hsl(var(--sidebar))] text-[hsl(var(--sidebar-foreground))] md:flex md:w-[76px] lg:w-[264px]">
+      {/* Theme-aware sidebar — white in light mode, obsidian in dark mode */}
+      <aside className="fixed inset-y-0 left-0 z-40 hidden flex-col side-panel md:flex md:w-[76px] lg:w-[264px]">
         <SidebarContent items={items} role={role} unread={unread} orgLabel={orgLabel} rail />
       </aside>
 
@@ -154,8 +155,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 md:hidden">
           <div className="absolute inset-0 bg-[#0A0C0E]/60" onClick={() => setMobileOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 flex w-[280px] flex-col bg-[hsl(var(--sidebar))] text-[hsl(var(--sidebar-foreground))] shadow-lift">
-            <button className="absolute right-3 top-4 rounded-[8px] p-1.5 text-white/60 hover:bg-white/10 hover:text-white" onClick={() => setMobileOpen(false)} aria-label="Close menu">
+          <aside className="absolute inset-y-0 left-0 flex w-[280px] flex-col side-panel shadow-lift">
+            <button className="absolute right-3 top-4 rounded-[8px] p-1.5 side-muted hover:bg-[var(--sidebar-hover)] hover:text-[var(--sidebar-foreground)]" onClick={() => setMobileOpen(false)} aria-label="Close menu">
               <X className="size-4" />
             </button>
             <SidebarContent items={items} role={role} unread={unread} orgLabel={orgLabel} />
@@ -403,7 +404,7 @@ function CustomerBottomNav({ unread }: { unread: number }) {
   const t = useT();
   const items: Array<{ to: string; labelKey: string; icon: React.ReactNode; end?: boolean; center?: boolean }> = [
     { to: '/app/home', labelKey: 'nav.home', icon: <Home />, end: true },
-    { to: '/app/vehicles', labelKey: 'nav.vehicles', icon: <Car /> },
+    { to: '/app/shop', labelKey: 'nav.shop', icon: <Store /> },
     { to: '/app/raise', labelKey: 'nav.raise', icon: <PlusCircle />, center: true },
     { to: '/app/complaints', labelKey: 'nav.track', icon: <ClipboardList /> },
     { to: '/app/profile', labelKey: 'nav.profile', icon: <Users /> },
@@ -454,28 +455,28 @@ function SidebarContent({ items, role, unread, orgLabel, rail = false }: { items
   const liveBackend = useAppStore((s) => s.liveBackend);
   return (
     <>
-      <div className={cn('flex h-14 shrink-0 items-center border-b border-white/[0.07]', rail ? 'justify-center lg:justify-start lg:px-5' : 'px-5')}>
+      <div className={cn('flex h-14 shrink-0 items-center border-b side-border', rail ? 'justify-center lg:justify-start lg:px-5' : 'px-5')}>
         {rail ? (
           <>
-            <span className="lg:hidden"><BrandMark size={34} tone="onDark" /></span>
-            <span className="hidden lg:inline-flex"><Logo onDark /></span>
+            <span className="lg:hidden"><BrandMark size={34} /></span>
+            <span className="hidden lg:inline-flex"><Logo /></span>
           </>
         ) : (
-          <Logo onDark />
+          <Logo />
         )}
       </div>
 
       {/* Account block (hidden on the tablet rail) */}
-      <div className={cn('mx-4 mt-4 rounded-[12px] border border-white/[0.08] bg-white/[0.04] p-3', rail && 'lg:block md:hidden')}>
+      <div className={cn('mx-4 mt-4 side-card rounded-[12px] p-3', rail && 'lg:block md:hidden')}>
         <div className="flex items-center gap-2.5">
-          <Avatar name={profile?.full_name ?? 'EV'} src={profile?.avatar_url} className="size-9 text-[11px] ring-1 ring-white/15" />
+          <Avatar name={profile?.full_name ?? 'EV'} src={profile?.avatar_url} className="size-9 text-[11px] ring-1 ring-[var(--sidebar-border)]" />
           <div className="min-w-0">
-            <p className="truncate text-[13px] font-medium text-white">{profile?.full_name}</p>
-            <p className="truncate text-[11px] text-[hsl(var(--sidebar-muted))]">{orgLabel}</p>
+            <p className="truncate text-[13px] font-medium text-[var(--sidebar-foreground)]">{profile?.full_name}</p>
+            <p className="truncate text-[11px] side-muted">{orgLabel}</p>
           </div>
         </div>
         <div className="mt-2.5">
-          <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-white/10 bg-white/[0.05] px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.08em] text-white/70">
+          <span className="side-chip inline-flex items-center gap-1.5 rounded-[6px] px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.08em]">
             <ShieldCheck className="size-3" /> {ROLE_BADGE[role].label}
           </span>
         </div>
@@ -502,25 +503,25 @@ function SidebarContent({ items, role, unread, orgLabel, rail = false }: { items
         ))}
       </nav>
 
-      <div className={cn('shrink-0 border-t border-white/[0.07] p-3.5', rail && 'lg:block md:hidden')}>
+      <div className={cn('shrink-0 border-t side-border p-3.5', rail && 'lg:block md:hidden')}>
         {role === 'customer' ? (
           <Link to="/app/emergency" className="flex items-center gap-3 rounded-[12px] border border-[#C83232]/30 bg-[#C83232]/10 p-3 transition-colors hover:bg-[#C83232]/15">
-            <span className="flex size-9 items-center justify-center rounded-[9px] bg-[#C83232]/20 text-[#F1A3A3]">
+            <span className="flex size-9 items-center justify-center rounded-[9px] bg-[#C83232]/15 text-[#C83232] dark:bg-[#C83232]/20 dark:text-[#F1A3A3]">
               <LifeBuoy className="size-[18px] stroke-[1.8]" />
             </span>
             <div className="min-w-0">
-              <p className="text-[12.5px] font-medium text-white">{t('common.emergency')}</p>
-              <p className="text-[11px] text-[hsl(var(--sidebar-muted))]">24×7 helplines &amp; urgent reporting</p>
+              <p className="text-[12.5px] font-medium text-[var(--sidebar-foreground)]">{t('common.emergency')}</p>
+              <p className="text-[11px] side-muted">24×7 helplines &amp; urgent reporting</p>
             </div>
           </Link>
         ) : (
-          <div className="flex items-center gap-3 rounded-[12px] border border-white/[0.07] bg-white/[0.03] p-3">
-            <span className="flex size-9 items-center justify-center rounded-[9px] bg-white/[0.07] text-white/80">
+          <div className="flex items-center gap-3 side-card rounded-[12px] p-3">
+            <span className="flex size-9 items-center justify-center rounded-[9px] bg-[var(--sidebar-chip)] text-[var(--sidebar-foreground)]">
               <Sparkles className="size-4 stroke-[1.8]" />
             </span>
             <div className="min-w-0">
-              <p className="text-[12.5px] font-medium text-white">{mode === 'live' ? 'Live workspace' : 'Demo workspace'}</p>
-              <p className="text-[11px] text-[hsl(var(--sidebar-muted))]">{mode === 'live' ? (liveBackend === 'supabase' ? 'Firebase Auth · Supabase RLS' : 'Firebase Auth · local workspace') : 'Local seed · Supabase-ready'}</p>
+              <p className="text-[12.5px] font-medium text-[var(--sidebar-foreground)]">{mode === 'live' ? 'Live workspace' : 'Demo workspace'}</p>
+              <p className="text-[11px] side-muted">{mode === 'live' ? (liveBackend === 'supabase' ? 'Firebase Auth · Supabase RLS' : 'Firebase Auth · local workspace') : 'Local seed · Supabase-ready'}</p>
             </div>
           </div>
         )}

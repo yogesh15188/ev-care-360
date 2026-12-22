@@ -27,7 +27,7 @@ Initial demonstration manufacturer: **Tata Motors Electric Vehicles** (Tiago.ev 
 
 EV Care 360 digitises the complete electric-vehicle service lifecycle:
 
-- **Owners** register their EVs, raise complaints in minutes (text, photos, video, voice), track every service stage in real time, chat with the service centre, approve or reject repair estimates, confirm the fix or reopen the complaint, and rate the service.
+- **Owners** browse the **Vehicle Shop** (`/app/shop`) to explore the new Tata EV line-up and book test drives, register their EVs (vehicle details are view-only after registration, except primary selection and removal), raise complaints in minutes (text, photos, video, voice), track every service stage in real time, chat with the service centre, approve or reject repair estimates, confirm the fix or reopen the complaint, and rate the service.
 - **Dealerships** work a priority queue with SLA timers: acknowledge, schedule inspections, record diagnostics, create estimates, request warranty claims and spare parts, resolve directly — or escalate to the manufacturer with a complete case snapshot while continuing to track it.
 - **Manufacturers** oversee the dealer network, review escalations, decide warranty claims and parts requests with mandatory reasons (including battery and motor replacements), and analyse model-wise, component-wise, regional and satisfaction trends.
 - **Super Administrators** govern the platform: users, dealership and manufacturer approvals, vehicle catalogue and verified specifications, complaint categories, SLAs, emergency contacts, reassignment and status overrides with mandatory audit reasons, immutable audit logs, and PDF/CSV exports.
@@ -240,10 +240,10 @@ values ('<firebase-uid>', 'super_admin', 'platform', 'active', 'Platform Owner')
 |---|---|---|
 | Surfaces | Porcelain `#F7F8FA`, Pure White | Obsidian `#0D0F12`, Carbon Surface `#171A1F`, Elevated Graphite `#20242B` |
 | Ink | Carbon `#101214`, Graphite `#24282D`, Steel `#66717D` | Pearl `#F4F6F8`, Titanium `#929BA8` |
-| Brand | Automotive Blue `#1649B8`, Midnight Navy `#102444`, Ice Blue `#EAF1FC` | Signature Blue `#79A9FF` |
+| Brand | Automotive Yellow `#F5B800` (dark text on yellow), White `#FFFFFF`, Soft Yellow `#FFF6DE` | Signature Yellow `#FFD24A` |
 | Status | Success `#16794A` · Warning `#A65D00` · Critical `#C83232` · Information `#225CC7` | tuned for dark |
 
-  Tailwind's default blue/sky/cyan/emerald/amber/red/violet ramps are remapped to this system so every utility resolves to the new identity.
+  The sidebar (`--sidebar*`) follows the active theme: white in light mode, obsidian in dark mode. Text links in the brand colour use an accessible deep amber (`--primary-ink`) on white surfaces and signature yellow on dark surfaces, while yellow fills keep carbon text (`--primary-foreground`). `?theme=light|dark` overrides the theme for previews.
 - **Typography:** Manrope (display) · Inter (body) · Noto Sans Tamil. Scale: hero 34–54px, page titles 24–30px, card titles 15–16px, body 14–16px.
 - **Geometry:** cards 14px · buttons 10px (large 12px) · inputs 10px · badges 7px · 44–48px controls · hairline borders · soft natural shadows.
 - **Brand:** original geometric monogram (open care arc + motion chevron + 360° dot), new favicon, static web splash (`#evcare-splash`) that fades out on mount with no artificial delay.

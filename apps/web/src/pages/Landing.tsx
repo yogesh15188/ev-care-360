@@ -293,7 +293,7 @@ export default function Landing() {
       <section id="security" className="bg-[#101214] text-[#F4F6F8]">
         <div className="mx-auto grid max-w-[1200px] gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_1fr] lg:items-center lg:py-20">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#79A9FF]">Security &amp; access control</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FFD24A]">Security &amp; access control</p>
             <h2 className="mt-3 font-display text-[28px] font-semibold tracking-[-0.025em] sm:text-[34px]">Trust is enforced below the interface.</h2>
             <p className="mt-4 max-w-lg text-[14.5px] leading-relaxed text-[#A9B2BE]">
               Firebase Authentication is the identity provider; Supabase verifies Firebase ID tokens through its third-party auth integration. Roles, organisation memberships and every data boundary live in PostgreSQL and drive Row Level Security.
@@ -301,7 +301,7 @@ export default function Landing() {
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
               {TRUST.map((item) => (
                 <div key={item.label} className="flex items-center gap-3 rounded-[10px] border border-white/[0.08] bg-white/[0.03] px-4 py-3">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-white/[0.06] text-[#79A9FF] [&_svg]:size-4 [&_svg]:stroke-[1.8]">{item.icon}</span>
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-white/[0.06] text-[#FFD24A] [&_svg]:size-4 [&_svg]:stroke-[1.8]">{item.icon}</span>
                   <span className="text-[12.5px] leading-snug text-[#D7DCE3]">{item.label}</span>
                 </div>
               ))}

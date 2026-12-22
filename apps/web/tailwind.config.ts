@@ -43,7 +43,7 @@ export default {
         card: { DEFAULT: 'hsl(var(--card))', foreground: 'hsl(var(--card-foreground))' },
 
         // Automotive brand palette (kept as names for existing components)
-        electric: { 50: '#EEF4FE', 100: '#DCE7FB', 200: '#B9CCF4', 300: '#8FAEEA', 400: '#5B8EEA', 500: '#2F63D0', 600: '#1649B8', 700: '#123C99', 800: '#102F75', 900: '#0E285F', DEFAULT: '#1649B8' },
+        electric: { 50: '#FFFBE6', 100: '#FFF3BF', 200: '#FFE58A', 300: '#FFD24A', 400: '#F9C21F', 500: '#F5B800', 600: '#D99F00', 700: '#A87A00', 800: '#7D5B00', 900: '#5C4300', DEFAULT: '#F5B800' },
         navy: { 50: '#F7F8FA', 100: '#E9EBEE', 200: '#D2D6DC', 300: '#AAB2BC', 400: '#7C8794', 500: '#515B68', 600: '#363D47', 700: '#24282D', 800: '#171A1F', 900: '#101214', 950: '#0A0C0E', DEFAULT: '#101214' },
         cyan: { 50: '#F0F4FB', 100: '#DFE9F7', 200: '#C2D3EF', 300: '#99B5E1', 400: '#6390D3', 500: '#3367B8', 600: '#225CC7', 700: '#1B4BA6', DEFAULT: '#225CC7' },
         emerald: { 50: '#EDF7F1', 100: '#D6EEE0', 200: '#AEDDC4', 300: '#7BC6A0', 400: '#45A87A', 500: '#1F8A58', 600: '#16794A', 700: '#11603A', 800: '#0E4C2F', 900: '#0B3D26', DEFAULT: '#16794A' },
@@ -71,7 +71,7 @@ export default {
         'grid-light':
           'linear-gradient(to right, rgb(16 18 20 / 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgb(16 18 20 / 0.035) 1px, transparent 1px)',
         'grid-dark': 'linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px)',
-        'hero-glow': 'radial-gradient(70% 80% at 80% 0%, rgb(22 73 184 / 0.10) 0%, transparent 60%)',
+        'hero-glow': 'radial-gradient(70% 80% at 80% 0%, rgb(245 184 0 / 0.12) 0%, transparent 60%)',
       },
       keyframes: {
         'pulse-ring': {

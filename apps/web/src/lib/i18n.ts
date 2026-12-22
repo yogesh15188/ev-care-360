@@ -6,6 +6,7 @@ type Dict = Record<string, string>;
 const en: Dict = {
   'nav.home': 'Home',
   'nav.vehicles': 'My Vehicles',
+  'nav.shop': 'Vehicle Shop',
   'nav.raise': 'Raise Complaint',
   'nav.track': 'Track',
   'nav.profile': 'Profile',
@@ -64,6 +65,7 @@ const en: Dict = {
 const ta: Dict = {
   'nav.home': 'முகப்பு',
   'nav.vehicles': 'என் வாகனங்கள்',
+  'nav.shop': 'வாகன கடை',
   'nav.raise': 'புகார் அளிக்க',
   'nav.track': 'கண்காணிக்க',
   'nav.profile': 'சுயவிவரம்',
@@ -122,6 +124,7 @@ const ta: Dict = {
 const hi: Dict = {
   'nav.home': 'होम',
   'nav.vehicles': 'मेरे वाहन',
+  'nav.shop': 'वाहन शोरूम',
   'nav.raise': 'शिकायत दर्ज करें',
   'nav.track': 'ट्रैक',
   'nav.profile': 'प्रोफ़ाइल',

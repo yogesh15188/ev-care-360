@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import {
   ArrowRight, ArrowUpRight, Bell, CalendarClock, CalendarPlus, Car, CheckCircle2, ChevronRight, ClipboardList, Clock, MessageSquare,
-  Plus, ShieldCheck, Siren, Sparkles, Wrench,
+  Plus, ShieldCheck, Siren, Sparkles, Store, Wrench,
 } from 'lucide-react';
 import { useAppStore } from '@/store/useAppStore';
 import { useSession, slaInfo, isOpen } from '@/lib/selectors';
@@ -224,8 +224,8 @@ export default function CustomerHome() {
               {[
                 { icon: <Plus />, label: 'Report Issue', sub: 'Raise a complaint', to: '/app/raise' },
                 { icon: <ClipboardList />, label: 'Track Complaint', sub: `${active.length} active`, to: '/app/complaints' },
-                { icon: <CalendarPlus />, label: 'Book Service', sub: 'Schedule a visit', run: openBooking },
-                { icon: <Wrench />, label: 'Service History', sub: `${resolved.length} completed`, to: '/app/complaints?status=resolved' },
+                { icon: <Store />, label: 'Vehicle Shop', sub: 'Explore new EVs', to: '/app/shop' },
+                { icon: <Car />, label: 'My Vehicles', sub: `${myVehicles.length} in garage`, to: '/app/vehicles' },
               ].map((a) => {
                 const inner = (
                   <>
@@ -236,17 +236,33 @@ export default function CustomerHome() {
                     </span>
                   </>
                 );
-                return a.to ? (
+                return (
                   <Link key={a.label} to={a.to} className="flex items-center gap-3 rounded-[14px] border border-border bg-card p-4 text-left shadow-soft transition-all duration-150 hover:-translate-y-px hover:border-foreground/15 hover:shadow-lift">
                     {inner}
                   </Link>
-                ) : (
-                  <button key={a.label} onClick={a.run} className="flex items-center gap-3 rounded-[14px] border border-border bg-card p-4 text-left shadow-soft transition-all duration-150 hover:-translate-y-px hover:border-foreground/15 hover:shadow-lift">
-                    {inner}
-                  </button>
                 );
               })}
             </div>
+          </section>
+
+          {/* Vehicle Shop */}
+          <section aria-label="Vehicle Shop">
+            <Link to="/app/shop" className="surface-studio group block overflow-hidden">
+              <div className="grid sm:grid-cols-[1.05fr_1fr]">
+                <div className="relative aspect-[16/9] overflow-hidden sm:aspect-auto sm:min-h-[190px]">
+                  <img src={vehicleImage('curvv-ev') ?? ''} alt="Tata Curvv.ev in a studio" className="absolute inset-0 h-full w-full scale-[1.04] object-cover transition-transform duration-300 group-hover:scale-[1.07]" loading="lazy" decoding="async" width={1280} height={854} />
+                  <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-[7px] border border-border bg-card/90 px-2 py-[3px] text-[10.5px] font-medium text-foreground backdrop-blur">
+                    <Store className="size-3" /> New arrivals
+                  </span>
+                </div>
+                <div className="flex flex-col justify-center border-t border-border/70 bg-card/85 p-5 backdrop-blur sm:border-l sm:border-t-0">
+                  <p className="eyebrow">Vehicle Shop</p>
+                  <h2 className="mt-1.5 font-display text-[19px] font-semibold tracking-[-0.02em]">Explore the new Tata EV line-up</h2>
+                  <p className="mt-1 text-[12.5px] leading-relaxed text-muted-foreground">Compare models and variants, and book a test drive at your nearest dealership.</p>
+                  <span className="mt-3 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-primary">Open Vehicle Shop <ArrowRight className="size-4 transition-transform duration-150 group-hover:translate-x-0.5" /></span>
+                </div>
+              </div>
+            </Link>
           </section>
 
           {/* ------------------------------------------------ Active complaints */}
