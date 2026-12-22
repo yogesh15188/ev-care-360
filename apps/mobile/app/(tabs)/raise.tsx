@@ -320,7 +320,7 @@ export default function RaiseScreen() {
               <Body><Text className="font-semibold text-navy-900">Title: </Text>{title}</Body>
               {description ? <Body><Text className="font-semibold text-navy-900">Details: </Text>{description}</Body> : null}
               <Body><Text className="font-semibold text-navy-900">Evidence: </Text>{attachments.length} file(s)</Body>
-              <Body><Text className="font-semibold text-navy-900">Service centre: </Text>{(branches.data ?? []).find((b) => (b as { id: string }).id === branchId) ? ((branches.data ?? []).find((b) => (b as { id: string }).id === branchId) as { name: string }).name : '')}</Body>
+              <Body><Text className="font-semibold text-navy-900">Service centre: </Text>{(branches.data ?? []).find((b) => (b as { id: string }).id === branchId) ? ((branches.data ?? []).find((b) => (b as { id: string }).id === branchId) as { name: string }).name : ''}</Body>
             </View>
             <Body className="mt-3">A unique complaint ID (e.g. EVC-2026-000001) is generated on submission. Every status change is recorded with who made it and why.</Body>
           </Card>

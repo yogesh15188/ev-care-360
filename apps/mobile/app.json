@@ -9,7 +9,7 @@
     "newArchEnabled": true,
     "icon": "./assets/icon.png",
     "splash": {
-      "backgroundColor": "#0D0F12",
+      "backgroundColor": "#0B0F19",
       "resizeMode": "contain"
     },
     "ios": {
@@ -27,7 +27,8 @@
       "package": "com.evcare360.app",
       "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
-        "backgroundColor": "#101214"
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0D9488"
       },
       "permissions": [
         "CAMERA",
