@@ -5,7 +5,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 /**
- * EV Care 360 — Component primitives (v2)
+ * Tata EV Care — Component primitives (v2)
  * Radii: cards 14px · buttons 10px (large 12px) · inputs 10px · badges 7px
  * Heights: default 44px · sm 36px · lg 48px · minimum touch target 44px
  */

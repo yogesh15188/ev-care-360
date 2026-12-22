@@ -1,4 +1,4 @@
-# EV Care 360 — Architecture
+# Tata EV Care — Architecture
 
 ## System overview
 

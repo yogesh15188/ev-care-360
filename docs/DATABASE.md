@@ -1,4 +1,4 @@
-# EV Care 360 — Database Reference
+# Tata EV Care — Database Reference
 
 PostgreSQL 15 on Supabase. Migrations in `supabase/migrations/` (apply in filename order).
 

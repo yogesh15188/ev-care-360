@@ -284,7 +284,7 @@ export default function PortalLogin({ portalKey }: { portalKey: string }) {
             </span>
           </div>
           <div className="max-w-[560px] rounded-[18px] border border-white/10 bg-[#0A0C0E]/88 p-7 backdrop-blur-md">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5EEAD4]">{portal.label} · EV Care 360</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5EEAD4]">{portal.label} · Tata EV Care</p>
             <h1 className="mt-3 font-display text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] text-white xl:text-[40px]">{portal.heading}</h1>
             <p className="mt-3 text-[14.5px] leading-relaxed text-white/65">{portal.blurb}</p>
             <ul className="mt-6 space-y-2.5">
@@ -295,7 +295,7 @@ export default function PortalLogin({ portalKey }: { portalKey: string }) {
               ))}
             </ul>
           </div>
-          <p className="text-[11px] text-white/40">© {new Date().getFullYear()} EV Care 360 · Report. Track. Resolve.</p>
+          <p className="text-[11px] text-white/40">© {new Date().getFullYear()} Tata EV Care · Report. Track. Resolve.</p>
         </div>
       </aside>
 
@@ -408,7 +408,7 @@ export default function PortalLogin({ portalKey }: { portalKey: string }) {
                   </Button>
                   {portal.allowRegister ? (
                     <p className="text-center text-[12.5px] text-muted-foreground">
-                      {register ? 'Already have an account?' : 'New to EV Care 360?'}{' '}
+                      {register ? 'Already have an account?' : 'New to Tata EV Care?'}{' '}
                       <button type="button" className="font-medium text-primary hover:underline" onClick={() => setRegister((r) => !r)}>
                         {register ? 'Sign in instead' : 'Create an account'}
                       </button>

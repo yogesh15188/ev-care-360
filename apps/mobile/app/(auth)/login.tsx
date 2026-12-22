@@ -2,13 +2,14 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, Pressable, KeyboardAvoidingView, Platform, ScrollView, ActivityIndicator, Alert, Image } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import { Zap, Mail, Smartphone, ShieldCheck, ArrowRight } from 'lucide-react-native';
+import { Mail, Smartphone, ShieldCheck, ArrowRight } from 'lucide-react-native';
 import { GoogleSignin, statusCodes } from '@react-native-google-signin/google-signin';
 import { signInWithEmail, registerWithEmail, sendPasswordReset, sendPhoneOtp, confirmPhoneOtp, signInWithGoogle } from '@/lib/firebase';
 import { isDemoMode, isSupabaseConfigured } from '@/lib/supabase';
 import { DEMO_ACCOUNTS, ROLE_TITLE } from '@/lib/demo';
 import { useAuthStore, roleHome } from '@/lib/auth-store';
 import { Button, Label } from '@/components/ui';
+import { BrandMark } from '@/components/brand';
 
 type Mode = 'email' | 'register' | 'otp' | 'forgot';
 
@@ -70,10 +71,11 @@ export default function LoginScreen() {
             <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: 'rgba(10,12,14,0.42)' }} />
             <View style={{ flex: 1, justifyContent: 'space-between', padding: 24, paddingTop: 44 }}>
               <View className="flex-row items-center gap-2.5">
-                <View className="h-9 w-9 items-center justify-center rounded-[10px] bg-white/10">
-                  <Zap color="#79A9FF" size={20} />
+                <BrandMark size={36} />
+                <View>
+                  <Text className="font-display text-[17px] text-white">Tata EV Care</Text>
+                  <Text className="font-sans text-[9px] uppercase tracking-[0.18em] text-white/50">Report · Track · Resolve</Text>
                 </View>
-                <Text className="font-display text-[17px] text-white">EV Care 360</Text>
               </View>
               <View>
                 <Text className="font-display text-[26px] leading-8 text-white">Complete care for your electric vehicle.</Text>

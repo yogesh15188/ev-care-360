@@ -140,7 +140,7 @@ const DEMO_USERS: Array<{ id: string; name: string; role: Role; detail: string }
   { id: 'u_dealer_cbe', name: 'Ramesh Selvam', role: 'dealership_owner', detail: 'Sree Renga Motors, Coimbatore' },
   { id: 'u_dealer_chn', name: 'Arun Prakash', role: 'dealership_owner', detail: 'KUN Motors, Chennai' },
   { id: 'u_mfr_1', name: 'Neha Deshmukh', role: 'manufacturer_owner', detail: 'Tata Motors Electric Vehicles' },
-  { id: 'u_admin', name: 'Vikram Nair', role: 'super_admin', detail: 'EV Care 360 Platform' },
+  { id: 'u_admin', name: 'Vikram Nair', role: 'super_admin', detail: 'Tata EV Care Platform' },
 ];
 
 const SEARCH_BASE: Record<Role, string> = {
@@ -203,7 +203,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       : role === 'manufacturer_owner'
         ? db.manufacturers.find((m) => m.id === ctx.manufacturerId)?.name ?? 'Manufacturer'
         : role === 'super_admin'
-          ? 'EV Care 360 Platform'
+          ? 'Tata EV Care Platform'
           : 'EV Owner';
 
   return (

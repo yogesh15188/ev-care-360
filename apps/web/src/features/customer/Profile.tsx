@@ -266,7 +266,7 @@ export default function CustomerProfile() {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Download your data</DialogTitle>
-            <DialogDescription>A JSON export of your EV Care 360 records will be generated in your browser.</DialogDescription>
+            <DialogDescription>A JSON export of your Tata EV Care records will be generated in your browser.</DialogDescription>
           </DialogHeader>
           <DialogBody>
             <div className="grid gap-2 text-sm">

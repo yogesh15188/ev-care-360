@@ -1,4 +1,4 @@
-# EV Care 360
+# Tata EV Care
 
 **Report. Track. Resolve.**
 
@@ -23,9 +23,9 @@ Initial demonstration manufacturer: **Tata Motors Electric Vehicles** (Tiago.ev 
 
 ---
 
-## What is EV Care 360?
+## What is Tata EV Care?
 
-EV Care 360 digitises the complete electric-vehicle service lifecycle:
+Tata EV Care digitises the complete electric-vehicle service lifecycle:
 
 - **Owners** browse the **Vehicle Shop** (`/app/shop`) to explore the new Tata EV line-up and book test drives, register their EVs (vehicle details are view-only after registration, except primary selection and removal), raise complaints in minutes (text, photos, video, voice), track every service stage in real time, chat with the service centre, approve or reject repair estimates, confirm the fix or reopen the complaint, and rate the service.
 - **Dealerships** work a priority queue with SLA timers: acknowledge, schedule inspections, record diagnostics, create estimates, request warranty claims and spare parts, resolve directly — or escalate to the manufacturer with a complete case snapshot while continuing to track it.
@@ -364,4 +364,4 @@ node scripts/firebase-authorized-domains.mjs   # add production + localhost to F
 
 ---
 
-*EV Care 360 — Report. Track. Resolve.*
+*Tata EV Care — Report. Track. Resolve.*

@@ -1,4 +1,4 @@
-# EV Care 360 — Google Authentication (Firebase → Supabase)
+# Tata EV Care — Google Authentication (Firebase → Supabase)
 
 ## 0. Current project configuration (tata-ev-8cc91)
 

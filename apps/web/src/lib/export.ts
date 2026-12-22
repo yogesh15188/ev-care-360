@@ -28,7 +28,7 @@ export function exportPdf(filename: string, title: string, subtitle: string, sec
     doc.setTextColor(255, 255, 255);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(19);
-    doc.text('EV Care 360', margin, 42);
+    doc.text('Tata EV Care', margin, 42);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10);
     doc.setTextColor(148, 163, 184);
@@ -120,7 +120,7 @@ export function exportPdf(filename: string, title: string, subtitle: string, sec
     doc.setPage(i);
     doc.setFontSize(8);
     doc.setTextColor(148, 163, 184);
-    doc.text('EV Care 360 — Confidential service report', margin, pageHeight - 26);
+    doc.text('Tata EV Care — Confidential service report', margin, pageHeight - 26);
     doc.text(`Page ${i} of ${pages}`, pageWidth - margin, pageHeight - 26, { align: 'right' });
   }
 

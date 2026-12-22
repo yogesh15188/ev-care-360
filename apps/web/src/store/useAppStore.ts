@@ -1252,7 +1252,7 @@ export const useAppStore = create<AppState>((set, get) => {
         const before = p.is_active;
         p.is_active = active;
         audit(db, ctx, active ? 'reactivate_user' : 'suspend_user', 'profiles', userId, reason.trim(), { is_active: before }, { is_active: active });
-        pushNotification(db, { user_id: userId, kind: 'account', title: active ? 'Account reactivated' : 'Account suspended', body: active ? 'Your EV Care 360 account has been reactivated.' : `Your account has been suspended. Reason: ${reason.trim()}` });
+        pushNotification(db, { user_id: userId, kind: 'account', title: active ? 'Account reactivated' : 'Account suspended', body: active ? 'Your Tata EV Care account has been reactivated.' : `Your account has been suspended. Reason: ${reason.trim()}` });
       }),
 
     adminUpsertModel: (model) =>

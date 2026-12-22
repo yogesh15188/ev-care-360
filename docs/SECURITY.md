@@ -1,4 +1,4 @@
-# EV Care 360 — Security & Compliance
+# Tata EV Care — Security & Compliance
 
 ## 1. Authentication & identity
 

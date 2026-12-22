@@ -1,4 +1,4 @@
-# EV Care 360 — Deployment Guide
+# Tata EV Care — Deployment Guide
 
 ## Prerequisites
 - Node 20+ (tested on Node 26), npm

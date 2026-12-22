@@ -145,7 +145,7 @@ export default function ComplaintList({ scope }: { scope: Scope }) {
     customer: { eyebrow: 'My complaints', title: 'Track complaints', description: 'Every complaint you have raised, with live SLA timers and real-time status.' },
     dealership: { eyebrow: 'Service operations', title: 'Complaints', description: 'Complaints routed to your authorised branches. Accept, inspect, resolve or escalate.' },
     manufacturer: { eyebrow: 'Network oversight', title: 'Complaints', description: 'All complaints across your dealership network and escalated cases.' },
-    admin: { eyebrow: 'Platform oversight', title: 'All complaints', description: 'Every complaint on EV Care 360 with full history and audit trail.' },
+    admin: { eyebrow: 'Platform oversight', title: 'All complaints', description: 'Every complaint on Tata EV Care with full history and audit trail.' },
   };
 
   return (

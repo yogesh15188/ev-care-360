@@ -34,9 +34,9 @@ export function BrandMark({ className, size = 36, tone = 'auto' }: { className?:
       aria-hidden
     >
       <svg width={size * 0.74} height={size * 0.74} viewBox="0 0 40 40" fill="none">
-        <path d="M28.4 12.8A12 12 0 1 0 28.4 27.2" stroke={plain ? 'currentColor' : '#FFFFFF'} strokeWidth="2.5" strokeLinecap="round" />
-        <path d="M16.4 15.5 20.9 20l-4.5 4.5" stroke={plain ? 'currentColor' : onDark ? '#5EEAD4' : '#CCFBF1'} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="27.6" cy="20" r="1.7" fill={plain ? 'currentColor' : onDark ? '#5EEAD4' : '#CCFBF1'} />
+        <path d="M29.2 12.2A12.4 12.4 0 1 0 29.2 27.8" stroke={plain ? 'currentColor' : '#FFFFFF'} strokeWidth="2.6" strokeLinecap="round" />
+        <path d="M22.6 12.6 15.4 21.2h4.4l-1.8 6.2 7.4-8.9h-4.6l1.8-5.9z" fill={plain ? 'currentColor' : onDark ? '#5EEAD4' : '#CCFBF1'} />
+        <circle cx="30.6" cy="20" r="1.9" fill={plain ? 'currentColor' : onDark ? '#5EEAD4' : '#CCFBF1'} />
       </svg>
     </span>
   );
@@ -44,12 +44,12 @@ export function BrandMark({ className, size = 36, tone = 'auto' }: { className?:
 
 export function Logo({ compact = false, className, onDark = false }: { compact?: boolean; className?: string; onDark?: boolean }) {
   return (
-    <Link to="/" className={cn('flex items-center gap-2.5', className)} aria-label="EV Care 360 home">
+    <Link to="/" className={cn('flex items-center gap-2.5', className)} aria-label="Tata EV Care home">
       <BrandMark size={34} tone={onDark ? 'onDark' : 'auto'} />
       {!compact && (
         <span className="flex flex-col leading-none">
           <span className={cn('font-display text-[17px] font-semibold tracking-[-0.025em]', onDark ? 'text-white' : 'text-foreground')}>
-            EV Care <span className={onDark ? 'text-[#5EEAD4]' : 'text-primary'}>360</span>
+            Tata <span className={onDark ? 'text-[#5EEAD4]' : 'text-primary'}>EV Care</span>
           </span>
           <span className={cn('mt-1 text-[8.5px] font-semibold uppercase tracking-[0.18em]', onDark ? 'text-white/45' : 'text-muted-foreground')}>Report · Track · Resolve</span>
         </span>

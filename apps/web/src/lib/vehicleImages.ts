@@ -1,6 +1,6 @@
 /**
  * Studio vehicle photography (premium light-grey automotive studio set).
- * Each asset is a 1280×854 JPEG (≈80–100 KB) generated for EV Care 360 as
+ * Each asset is a 1280×854 JPEG (≈80–100 KB) generated for Tata EV Care as
  * original brand imagery; served from /public/vehicles with immutable caching.
  * The customer's registered model resolves to its own photograph wherever available.
  */

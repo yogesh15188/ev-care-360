@@ -40,7 +40,7 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
   {
     uid: 'demo_admin', full_name: 'Vikram Nair', email: 'vikram.nair@evcare360.example', phone: '9820011005',
     city: 'Pune', state: 'Maharashtra', preferred_language: 'en', role: 'super_admin',
-    org_name: 'EV Care 360 Platform', subtitle: 'Platform governance · whole-network overview', accent: '#F59E0B',
+    org_name: 'Tata EV Care Platform', subtitle: 'Platform governance · whole-network overview', accent: '#F59E0B',
   },
 ];
 

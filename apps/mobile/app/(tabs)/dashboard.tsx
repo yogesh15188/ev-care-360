@@ -21,7 +21,7 @@ export default function StaffDashboard() {
   return (
     <SafeAreaView className="flex-1 bg-canvas">
       <ScrollView className="flex-1 px-4" contentContainerStyle={{ paddingBottom: 40 }}>
-        <View className="pt-3"><ScreenHeader title={org?.name ?? 'EV Care 360'} subtitle={`${role.replace('_', ' ')} · read-only mobile overview`} /></View>
+        <View className="pt-3"><ScreenHeader title={org?.name ?? 'Tata EV Care'} subtitle={`${role.replace('_', ' ')} · read-only mobile overview`} /></View>
 
         <View className="mb-4 flex-row gap-3">
           <Card className="flex-1 items-center py-4"><ClipboardList color="#2563EB" size={20} /><Text className="mt-1 font-display text-2xl text-navy-900">{open.length}</Text><Text className="font-sans text-[11px] text-slate-500">Open</Text></Card>

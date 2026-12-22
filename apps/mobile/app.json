@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "EV Care 360",
+    "name": "Tata EV Care",
     "slug": "ev-care-360",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -17,9 +17,9 @@
       "bundleIdentifier": "com.evcare360.app",
       "googleServicesFile": "./GoogleService-Info.plist",
       "infoPlist": {
-        "NSCameraUsageDescription": "EV Care 360 uses the camera to attach photos of vehicle issues and dashboard warnings to your complaints.",
-        "NSMicrophoneUsageDescription": "EV Care 360 uses the microphone to record voice notes describing your complaint.",
-        "NSPhotoLibraryUsageDescription": "EV Care 360 lets you attach photos and videos as complaint evidence.",
+        "NSCameraUsageDescription": "Tata EV Care uses the camera to attach photos of vehicle issues and dashboard warnings to your complaints.",
+        "NSMicrophoneUsageDescription": "Tata EV Care uses the microphone to record voice notes describing your complaint.",
+        "NSPhotoLibraryUsageDescription": "Tata EV Care lets you attach photos and videos as complaint evidence.",
         "NSSpeechRecognitionUsageDescription": "Optional speech-to-text converts your voice description into complaint text."
       }
     },
@@ -48,8 +48,8 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow EV Care 360 to attach photos to your complaint.",
-          "cameraPermission": "Allow EV Care 360 to take photos of vehicle issues."
+          "photosPermission": "Allow Tata EV Care to attach photos to your complaint.",
+          "cameraPermission": "Allow Tata EV Care to take photos of vehicle issues."
         }
       ],
       [

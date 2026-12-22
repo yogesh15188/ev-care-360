@@ -121,7 +121,7 @@ export default function Landing() {
               Complete care for your electric vehicle.
             </h1>
             <p className="mt-5 max-w-[460px] text-[15px] leading-relaxed text-muted-foreground sm:text-[16px]">
-              EV Care 360 brings owners, dealerships and manufacturers into one transparent service journey — from the first report to a confirmed resolution.
+              Tata EV Care brings owners, dealerships and manufacturers into one transparent service journey — from the first report to a confirmed resolution.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button size="lg" onClick={() => navigate(PORTALS.customer.path)} className="shadow-lift">
@@ -352,7 +352,7 @@ create trigger trg_audit_logs_immutable
       <footer className="border-t border-border/70">
         <div className="mx-auto flex max-w-[1200px] flex-col items-center justify-between gap-4 px-5 py-8 text-[12.5px] text-muted-foreground sm:flex-row sm:px-8">
           <Logo />
-          <p>© {new Date().getFullYear()} EV Care 360 · Report. Track. Resolve.</p>
+          <p>© {new Date().getFullYear()} Tata EV Care · Report. Track. Resolve.</p>
           <div className="flex items-center gap-4">
             <span className="flex items-center gap-1.5"><ShieldCheck className="size-3.5 text-[hsl(var(--success))]" /> RLS everywhere</span>
             <span className="flex items-center gap-1.5"><Globe2 className="size-3.5" /> English · தமிழ் · हिन्दी</span>

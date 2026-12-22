@@ -52,7 +52,7 @@ export default function Login() {
   const role: Role | null = mode === 'live' ? live.context?.role ?? profile?.primary_role ?? null : profile?.primary_role ?? null;
 
   React.useEffect(() => {
-    document.title = 'Sign in · EV Care 360';
+    document.title = 'Sign in · Tata EV Care';
   }, []);
 
   return (
@@ -63,7 +63,7 @@ export default function Login() {
           <div className="flex items-center gap-2.5">
             <BrandMark size={36} />
             <span className="flex flex-col leading-none">
-              <span className="font-display text-[18px] font-semibold tracking-[-0.025em]">EV Care <span className="text-primary">360</span></span>
+              <span className="font-display text-[18px] font-semibold tracking-[-0.025em]">Tata <span className="text-primary">EV Care</span></span>
               <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Report · Track · Resolve</span>
             </span>
           </div>
