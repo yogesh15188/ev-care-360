@@ -238,7 +238,7 @@ values ('<firebase-uid>', 'super_admin', 'platform', 'active', 'Platform Owner')
 
 | Role | Light | Dark |
 |---|---|---|
-| Surfaces | Porcelain `#F7F8FA`, Pure White | Obsidian `#0D0F12`, Carbon Surface `#171A1F`, Elevated Graphite `#20242B` |
+| Surfaces | Cream White `#FAF6EC` (cards `#FFFDF8`), Warm Cream `#F2ECDD`, Carbon `#101214`, Warm Taupe `#676053`, Cream Border `#E6DFCE` | Obsidian `#0D0F12`, Carbon Surface `#171A1F`, Elevated Graphite `#20242B`, Titanium `#929BA8`, Pearl `#F4F6F8` |
 | Ink | Carbon `#101214`, Graphite `#24282D`, Steel `#66717D` | Pearl `#F4F6F8`, Titanium `#929BA8` |
 | Brand | Automotive Yellow `#F5B800` (dark text on yellow), White `#FFFFFF`, Soft Yellow `#FFF6DE` | Signature Yellow `#FFD24A` |
 | Status | Success `#16794A` · Warning `#A65D00` · Critical `#C83232` · Information `#225CC7` | tuned for dark |

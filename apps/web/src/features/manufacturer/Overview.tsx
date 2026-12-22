@@ -142,8 +142,8 @@ export default function ManufacturerOverview() {
               <XAxis dataKey="label" tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} allowDecimals={false} />
               <RTooltip contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: 12, fontSize: 12 }} />
-              <Area type="monotone" dataKey="total" name="Received" stroke="hsl(var(--chart-1))" strokeWidth={2.5} fill="url(#mfrTotal)" />
-              <Area type="monotone" dataKey="resolved" name="Resolved" stroke="hsl(var(--chart-3))" strokeWidth={2} fill="url(#mfrResolved)" />
+              <Area animationDuration={450} type="monotone" dataKey="total" name="Received" stroke="hsl(var(--chart-1))" strokeWidth={2.5} fill="url(#mfrTotal)" />
+              <Area animationDuration={450} type="monotone" dataKey="resolved" name="Resolved" stroke="hsl(var(--chart-3))" strokeWidth={2} fill="url(#mfrResolved)" />
             </AreaChart>
           </ResponsiveContainer>
         </ChartCard>
@@ -156,7 +156,7 @@ export default function ManufacturerOverview() {
                 <XAxis type="number" tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} allowDecimals={false} />
                 <YAxis type="category" dataKey="name" width={90} tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} />
                 <RTooltip contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: 12, fontSize: 12 }} />
-                <Bar dataKey="total" name="Complaints" radius={[0, 8, 8, 0]} barSize={16}>
+                <Bar animationDuration={450} dataKey="total" name="Complaints" radius={[0, 8, 8, 0]} barSize={16}>
                   {byModel.map((_, i) => <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />)}
                 </Bar>
               </BarChart>
@@ -243,7 +243,7 @@ export default function ManufacturerOverview() {
                 <XAxis dataKey="name" tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} allowDecimals={false} />
                 <RTooltip contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: 12, fontSize: 12 }} />
-                <Bar dataKey="value" name="Open" radius={[8, 8, 0, 0]} barSize={28}>
+                <Bar animationDuration={450} dataKey="value" name="Open" radius={[8, 8, 0, 0]} barSize={28}>
                   {byPriority.map((entry) => (
                     <Cell key={entry.key} fill={entry.key === 'emergency' ? '#C83232' : entry.key === 'critical' ? '#B02A2A' : entry.key === 'high' ? '#A65D00' : entry.key === 'medium' ? '#1649B8' : '#98A1AB'} />
                   ))}

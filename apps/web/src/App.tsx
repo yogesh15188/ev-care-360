@@ -34,6 +34,16 @@ import AdminOrganisations from '@/features/admin/Organisations';
 import AdminCatalogue from '@/features/admin/Catalogue';
 import AdminAudit from '@/features/admin/Audit';
 
+/** Resets scroll position on navigation (keeps in-page anchor links working). */
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+  React.useEffect(() => {
+    if (hash) return; // let the browser jump to the anchor
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  }, [pathname, hash]);
+  return null;
+}
+
 /** Keeps Firebase auth in sync with the store (restores sessions, handles Google redirect returns). */
 function LiveAuthBootstrap() {
   const bootstrap = useLiveAuth((s) => s.bootstrap);
@@ -116,6 +126,7 @@ export default function App() {
   return (
     <>
       <LiveAuthBootstrap />
+      <ScrollToTop />
       <DemoAutoLogin />
     <Routes>
       <Route path="/" element={<Landing />} />

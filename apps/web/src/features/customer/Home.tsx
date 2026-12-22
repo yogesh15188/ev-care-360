@@ -237,7 +237,7 @@ export default function CustomerHome() {
                   </>
                 );
                 return (
-                  <Link key={a.label} to={a.to} className="flex items-center gap-3 rounded-[14px] border border-border bg-card p-4 text-left shadow-soft transition-all duration-150 hover:-translate-y-px hover:border-foreground/15 hover:shadow-lift">
+                  <Link key={a.label} to={a.to} className="hover-lift flex items-center gap-3 rounded-[14px] border border-border bg-card p-4 text-left shadow-soft hover:border-foreground/15">
                     {inner}
                   </Link>
                 );
@@ -285,7 +285,7 @@ export default function CustomerHome() {
                   const stage = stageIndexOf(c.status, c.escalation_level > 0);
                   const expected = c.sla_resolve_due_at ?? c.sla_confirm_due_at;
                   return (
-                    <Link key={c.id} to={`/app/complaints/${c.id}`} className="group block rounded-[14px] border border-border bg-card p-4 shadow-soft transition-all duration-150 hover:-translate-y-px hover:border-foreground/15 hover:shadow-lift sm:p-5">
+                    <Link key={c.id} to={`/app/complaints/${c.id}`} className="hover-lift group block rounded-[14px] border border-border bg-card p-4 shadow-soft hover:border-foreground/15 sm:p-5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex min-w-0 flex-wrap items-center gap-2">
                           <span className="font-mono text-[11.5px] font-semibold text-primary">{c.complaint_number}</span>

@@ -287,12 +287,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </header>
 
         <main className={cn('flex-1 px-3 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-7', role === 'customer' && 'pb-28 md:pb-8')}>
-          <div className="mx-auto w-full max-w-[1360px]">{children}</div>
+          <div key={location.pathname} className="page-enter mx-auto w-full max-w-[1360px]">{children}</div>
         </main>
       </div>
 
       {/* Phone bottom navigation (customer) */}
       {role === 'customer' && <CustomerBottomNav unread={unread} />}
+
+      {/* Slim route progress indicator */}
+      <span key={location.pathname} className="route-progress" aria-hidden />
 
       {/* Command palette */}
       {paletteOpen && (
@@ -312,6 +315,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 /* ------------------------------------------------------------------ Command palette */
 function CommandPalette({ role, onClose, onSearch }: { role: Role; onClose: () => void; onSearch: (q: string) => void }) {
   const [query, setQuery] = React.useState('');
+  const [active, setActive] = React.useState(0);
   const navigate = useNavigate();
   const t = useT();
   const toggleTheme = useTheme((s) => s.toggle);
@@ -320,79 +324,96 @@ function CommandPalette({ role, onClose, onSearch }: { role: Role; onClose: () =
   const q = query.trim().toLowerCase();
   const matched = items.filter((i) => t(i.labelKey).toLowerCase().includes(q));
   const actions = [
-    { label: 'Search complaints', hint: 'Enter', run: () => onSearch(query.trim()) },
+    { label: 'Search complaints', hint: '↵', run: () => onSearch(query.trim()) },
     { label: 'Toggle light / dark theme', run: toggleTheme },
     { label: 'Notification centre', run: () => navigate('/app/notifications') },
     ...(role === 'customer' ? [{ label: 'Emergency assistance', run: () => navigate('/app/emergency') }] : [{ label: 'Settings', run: () => navigate('/app/settings') }]),
     { label: 'Sign out', run: () => { const target = portalLoginPath(role); signOut(); navigate(target); } },
   ].filter((a) => a.label.toLowerCase().includes(q));
+  const results: Array<{ kind: 'nav' | 'action'; label: string; icon?: React.ReactNode; hint?: string; run: () => void }> = [
+    ...matched.map((item) => ({ kind: 'nav' as const, label: t(item.labelKey), icon: item.icon, run: () => navigate(item.to) })),
+    ...actions.map((a) => ({ kind: 'action' as const, label: a.label, hint: a.hint, run: a.run })),
+  ];
+  const navCount = matched.length;
+  const activeIndex = Math.min(active, Math.max(results.length - 1, 0));
+  React.useEffect(() => { setActive(0); }, [query]);
+
+  const choose = (index: number) => {
+    const item = results[index];
+    if (!item) {
+      if (query.trim()) onSearch(query.trim());
+      onClose();
+      return;
+    }
+    item.run();
+    onClose();
+  };
 
   return (
     <div className="fixed inset-0 z-[60] flex items-start justify-center px-4 pt-[12vh]" role="dialog" aria-modal="true" aria-label="Command palette">
-      <div className="absolute inset-0 bg-[#0A0C0E]/60" onClick={onClose} />
-      <div className="relative w-full max-w-xl overflow-hidden rounded-[16px] border border-border bg-popover text-popover-foreground shadow-lift">
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (matched[0]) {
-              navigate(matched[0].to);
-              onClose();
-            } else if (actions[0]) {
-              actions[0].run();
-              onClose();
-            }
-          }}
-          className="flex items-center gap-2.5 border-b border-border px-4"
-        >
+      <div className="absolute inset-0 bg-[#0A0C0E]/60 backdrop-blur-[2px]" onClick={onClose} />
+      <div className="animate-in fade-in zoom-in-[0.98] relative w-full max-w-xl overflow-hidden rounded-[16px] border border-border bg-popover text-popover-foreground shadow-lift duration-150">
+        <form onSubmit={(e) => { e.preventDefault(); choose(activeIndex); }} className="flex items-center gap-2.5 border-b border-border px-4">
           <Search className="size-4 text-muted-foreground" />
           <input
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                setActive((i) => (results.length ? (i + 1) % results.length : 0));
+              }
+              if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                setActive((i) => (results.length ? (i - 1 + results.length) % results.length : 0));
+              }
+            }}
             placeholder="Search pages, actions or complaints…"
             className="h-12 flex-1 bg-transparent text-[14px] outline-none placeholder:text-muted-foreground/70"
+            aria-activedescendant={results[activeIndex] ? 'cmd-item-' + activeIndex : undefined}
           />
+          <div className="hidden items-center gap-1 sm:flex">
+            <span className="kbd">↑</span>
+            <span className="kbd">↓</span>
+            <span className="kbd">↵</span>
+          </div>
           <span className="kbd">Esc</span>
         </form>
-        <div className="scrollbar-thin max-h-[52vh] overflow-y-auto p-2">
-          {matched.length > 0 && (
-            <>
-              <p className="px-2.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">Navigate</p>
-              {matched.map((item) => (
+        <div className="scrollbar-thin max-h-[52vh] overflow-y-auto p-2" role="listbox">
+          {results.map((item, index) => {
+            const isActive = index === activeIndex;
+            const rowClass = 'flex w-full items-center gap-3 rounded-[8px] px-2.5 py-2 text-left text-[13.5px] transition-colors duration-100 ' + (isActive ? 'bg-muted text-foreground' : 'text-foreground/90');
+            const header = index === navCount && item.kind === 'action'
+              ? <p key="hdr-actions" className="px-2.5 pb-1.5 pt-3 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">Actions</p>
+              : null;
+            return (
+              <React.Fragment key={item.kind + '-' + item.label}>
+                {index === 0 && navCount > 0 ? <p className="px-2.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">Navigate</p> : null}
+                {header}
                 <button
-                  key={item.to}
-                  onClick={() => {
-                    navigate(item.to);
-                    onClose();
-                  }}
-                  className="flex w-full items-center gap-3 rounded-[8px] px-2.5 py-2 text-left text-[13.5px] transition-colors hover:bg-muted"
+                  id={'cmd-item-' + index}
+                  role="option"
+                  aria-selected={isActive}
+                  onMouseEnter={() => setActive(index)}
+                  onClick={() => choose(index)}
+                  className={rowClass}
                 >
-                  <span className="text-muted-foreground [&_svg]:size-4 [&_svg]:stroke-[1.8]">{item.icon}</span>
-                  <span className="flex-1">{t(item.labelKey)}</span>
-                  <CornerDownLeft className="size-3.5 text-muted-foreground/60" />
+                  <span className="text-muted-foreground [&_svg]:size-4 [&_svg]:stroke-[1.8]">{item.kind === 'nav' ? item.icon : <Command className="size-4 stroke-[1.8]" />}</span>
+                  <span className="flex-1">{item.label}</span>
+                  {item.hint ? <span className="kbd">{item.hint}</span> : null}
+                  <CornerDownLeft className={isActive ? 'size-3.5 text-primary' : 'size-3.5 text-muted-foreground/40'} />
                 </button>
-              ))}
-            </>
+              </React.Fragment>
+            );
+          })}
+          {results.length === 0 && (
+            <p className="px-3 py-8 text-center text-[13px] text-muted-foreground">No matches for “{query}”. Press Enter to search complaints.</p>
           )}
-          {actions.length > 0 && (
-            <>
-              <p className="px-2.5 pb-1.5 pt-3 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-muted-foreground">Actions</p>
-              {actions.map((a) => (
-                <button
-                  key={a.label}
-                  onClick={() => {
-                    a.run();
-                    onClose();
-                  }}
-                  className="flex w-full items-center gap-3 rounded-[8px] px-2.5 py-2 text-left text-[13.5px] transition-colors hover:bg-muted"
-                >
-                  <Command className="size-4 stroke-[1.8] text-muted-foreground" />
-                  <span className="flex-1">{a.label}</span>
-                </button>
-              ))}
-            </>
-          )}
-          {matched.length === 0 && actions.length === 0 && <p className="px-3 py-8 text-center text-[13px] text-muted-foreground">No results for “{query}”.</p>}
+        </div>
+        <div className="flex items-center justify-between border-t border-border px-4 py-2 text-[11px] text-muted-foreground">
+          <span>Navigate with ↑ ↓ · Enter to open</span>
+          <span>{results.length} result{results.length === 1 ? '' : 's'}</span>
         </div>
       </div>
     </div>
@@ -431,7 +452,7 @@ function CustomerBottomNav({ unread }: { unread: number }) {
                       {item.icon}
                     </span>
                   ) : (
-                    <span className="relative flex h-6 w-12 items-center justify-center [&_svg]:size-[21px] [&_svg]:stroke-[1.75]">
+                    <span className={cn('relative flex h-7 w-12 items-center justify-center rounded-[10px] transition-colors duration-150 [&_svg]:size-[21px] [&_svg]:stroke-[1.75]', isActive && 'bg-primary/10')}>
                       {item.icon}
                       {item.labelKey === 'nav.track' && unread > 0 && <span className="absolute right-2.5 top-0 size-1.5 rounded-full bg-[hsl(var(--destructive))]" />}
                     </span>

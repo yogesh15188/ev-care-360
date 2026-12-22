@@ -155,6 +155,7 @@ export default function Landing() {
                 width={1280}
                 height={854}
                 fetchPriority="high"
+                decoding="async"
               />
               <div className="absolute left-5 top-5 flex items-center gap-2">
                 <span className="reg-plate text-[12px] shadow-soft">TN 01 AB 1234</span>

@@ -16,21 +16,21 @@
 @layer base {
   :root {
     /* Surfaces — white */
-    --background: 0 0% 100%;          /* Pure White #FFFFFF */
+    --background: 42 50% 95.5%;       /* Cream White #FAF6EC */
     --foreground: 210 9% 7%;          /* Carbon Black #101214 */
-    --card: 0 0% 100%;                /* Pure White */
+    --card: 0 0% 100%;                /* Pure White cards on cream canvas */
     --card-foreground: 210 9% 7%;
     --popover: 0 0% 100%;
     --popover-foreground: 210 9% 7%;
-    --secondary: 45 20% 95%;          /* Warm porcelain #F5F3EF */
+    --secondary: 43 40% 92%;          /* Warm cream #F2ECDD */
     --secondary-foreground: 210 9% 7%;
-    --muted: 45 20% 95%;
-    --muted-foreground: 40 6% 42%;    /* Warm steel #726C64 */
+    --muted: 43 40% 92%;
+    --muted-foreground: 38 12% 33%;   /* Warm taupe #5E574A */
 
     /* Brand — automotive yellow */
     --primary: 45 96% 48%;            /* Automotive Yellow #F5B800 */
     --primary-foreground: 210 9% 7%;  /* Carbon text on yellow (high contrast) */
-    --primary-soft: 46 100% 92%;      /* Soft yellow tint #FFF6DE */
+    --primary-soft: 46 100% 91%;      /* Soft yellow tint #FFF4D9 */
     --primary-ink: 36 92% 30%;        /* Accessible amber for text/icons on white */
     --accent: 46 100% 90%;
     --accent-foreground: 36 92% 24%;
@@ -47,8 +47,8 @@
     --info-foreground: 0 0% 100%;
 
     /* Lines & radii */
-    --border: 45 12% 89%;             /* Warm platinum #E7E4DD */
-    --input: 45 10% 84%;
+    --border: 42 28% 85%;             /* Warm cream border #E6DFCE */
+    --input: 42 24% 80%;
     --radius: 0.75rem;
 
     /* Charts — yellow-led, restrained */
@@ -60,15 +60,15 @@
     --chart-6: 40 8% 45%;             /* warm graphite */
 
     /* Sidebar — light theme: white panel (follows the theme) */
-    --sidebar: #ffffff;
+    --sidebar: #fffdf7;
     --sidebar-foreground: #101214;
-    --sidebar-muted: #6f6a62;
-    --sidebar-border: #e7e4dd;
-    --sidebar-hover: #f5f3ef;
-    --sidebar-active-bg: #fff1c2;
+    --sidebar-muted: #625b4e;
+    --sidebar-border: #e8e1d1;
+    --sidebar-hover: #f6f0e2;
+    --sidebar-active-bg: #fdeec0;
     --sidebar-active-fg: #101214;
-    --sidebar-card: #f8f7f4;
-    --sidebar-chip: #f1efe9;
+    --sidebar-card: #f9f4e7;
+    --sidebar-chip: #f3ede0;
 
     color-scheme: light;
   }
@@ -183,7 +183,7 @@
   }
   .surface-studio {
     @apply relative overflow-hidden rounded-[18px] border border-border;
-    background: linear-gradient(180deg, hsl(45 18% 96%) 0%, hsl(45 12% 92%) 62%, hsl(45 10% 88%) 100%);
+    background: linear-gradient(180deg, hsl(44 50% 96%) 0%, hsl(42 40% 92%) 62%, hsl(40 30% 87%) 100%);
   }
   .dark .surface-studio {
     background: linear-gradient(180deg, #1e232b 0%, #171b21 58%, #12151a 100%);
@@ -321,7 +321,7 @@
   align-items: center;
   justify-content: center;
   gap: 14px;
-  background: #ffffff;
+  background: #faf6ec;
   color: #101214;
   transition: opacity 220ms ease;
 }
@@ -356,4 +356,122 @@ html.splash-hide #evcare-splash {
 }
 @media (prefers-reduced-motion: reduce) {
   #evcare-splash .splash-mark { animation: none; }
+}
+
+/* =============================================================================
+   v2.1 — Smoothness & modern interaction polish
+   ============================================================================= */
+@layer base {
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  section[id] {
+    scroll-margin-top: 84px;
+  }
+  /* Refined global scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border)) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border));
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground) / 0.45);
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+@layer components {
+  /* Theme switch: 220ms colour cross-fade applied only while toggling */
+  html.theme-anim,
+  html.theme-anim *,
+  html.theme-anim *::before,
+  html.theme-anim *::after {
+    transition:
+      background-color 220ms ease,
+      border-color 220ms ease,
+      color 220ms ease,
+      fill 220ms ease,
+      stroke 220ms ease !important;
+  }
+
+  /* Subtle page enter — starts visible enough that content never looks missing */
+  @keyframes evc-page-enter {
+    from {
+      opacity: 0.86;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .page-enter {
+    animation: evc-page-enter 220ms cubic-bezier(0.22, 0.8, 0.3, 1) both;
+  }
+
+  /* Slim route progress line at the top of the viewport */
+  @keyframes evc-route-progress {
+    0% {
+      transform: scaleX(0);
+      opacity: 1;
+    }
+    65% {
+      transform: scaleX(0.82);
+      opacity: 1;
+    }
+    100% {
+      transform: scaleX(1);
+      opacity: 0;
+    }
+  }
+  .route-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 70;
+    height: 2px;
+    transform-origin: 0 50%;
+    background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--info)));
+    animation: evc-route-progress 560ms cubic-bezier(0.22, 0.8, 0.3, 1) both;
+    pointer-events: none;
+  }
+
+  /* Interactive card lift used by quick actions and list rows */
+  .hover-lift {
+    transition:
+      transform 160ms ease,
+      box-shadow 160ms ease,
+      border-color 160ms ease,
+      background-color 160ms ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px 0 rgb(16 18 20 / 0.05), 0 16px 36px -14px rgb(16 18 20 / 0.18);
+  }
+  .hover-lift:active {
+    transform: scale(0.992);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .route-progress {
+    animation: none !important;
+  }
+  .route-progress {
+    display: none;
+  }
 }

@@ -287,7 +287,7 @@ export default function ComplaintList({ scope }: { scope: Scope }) {
                 <li key={c.id}>
                   <button
                     onClick={() => navigate(`/app/complaints/${c.id}`)}
-                    className="grid w-full grid-cols-1 gap-3 px-4 py-4 text-left transition-colors hover:bg-muted/40 sm:px-5 lg:grid-cols-[minmax(0,1fr)_200px_170px] lg:items-center"
+                    className="grid w-full grid-cols-1 gap-3 px-4 py-4 text-left transition-colors duration-150 hover:bg-muted/50 focus-visible:bg-muted/50 sm:px-5 lg:grid-cols-[minmax(0,1fr)_200px_170px] lg:items-center"
                   >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">

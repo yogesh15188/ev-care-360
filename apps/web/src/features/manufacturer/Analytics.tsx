@@ -132,10 +132,10 @@ export default function AnalyticsPage({ scope }: { scope: 'manufacturer' | 'admi
               <YAxis tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} allowDecimals={false} />
               <RTooltip contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: 12, fontSize: 12 }} />
               <Legend wrapperStyle={{ fontSize: 12 }} />
-              <Line type="monotone" dataKey="total" name="Received" stroke="hsl(var(--chart-1))" strokeWidth={2.5} dot={false} />
-              <Line type="monotone" dataKey="resolved" name="Resolved" stroke="hsl(var(--chart-3))" strokeWidth={2} dot={false} />
-              <Line type="monotone" dataKey="escalated" name="Escalated" stroke="hsl(var(--chart-6))" strokeWidth={2} strokeDasharray="6 4" dot={false} />
-              <Line type="monotone" dataKey="critical" name="Critical+" stroke="hsl(var(--chart-5))" strokeWidth={2} dot={false} />
+              <Line animationDuration={450} type="monotone" dataKey="total" name="Received" stroke="hsl(var(--chart-1))" strokeWidth={2.5} dot={false} />
+              <Line animationDuration={450} type="monotone" dataKey="resolved" name="Resolved" stroke="hsl(var(--chart-3))" strokeWidth={2} dot={false} />
+              <Line animationDuration={450} type="monotone" dataKey="escalated" name="Escalated" stroke="hsl(var(--chart-6))" strokeWidth={2} strokeDasharray="6 4" dot={false} />
+              <Line animationDuration={450} type="monotone" dataKey="critical" name="Critical+" stroke="hsl(var(--chart-5))" strokeWidth={2} dot={false} />
             </LineChart>
           </ResponsiveContainer>
         </ChartCard>
@@ -147,7 +147,7 @@ export default function AnalyticsPage({ scope }: { scope: 'manufacturer' | 'admi
               <XAxis type="number" tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} allowDecimals={false} />
               <YAxis type="category" dataKey="name" width={150} tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} />
               <RTooltip contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: 12, fontSize: 12 }} />
-              <Bar dataKey="total" name="Complaints" radius={[0, 8, 8, 0]} barSize={14}>
+              <Bar animationDuration={450} dataKey="total" name="Complaints" radius={[0, 8, 8, 0]} barSize={14}>
                 {byCategory.map((entry, i) => <Cell key={entry.code} fill={entry.safety ? '#C83232' : COLORS[i % COLORS.length]} />)}
               </Bar>
             </BarChart>
@@ -161,7 +161,7 @@ export default function AnalyticsPage({ scope }: { scope: 'manufacturer' | 'admi
               <XAxis dataKey="name" tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} allowDecimals={false} />
               <RTooltip contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: 12, fontSize: 12 }} />
-              <Bar dataKey="value" name="Complaints" radius={[8, 8, 0, 0]} barSize={36}>
+              <Bar animationDuration={450} dataKey="value" name="Complaints" radius={[8, 8, 0, 0]} barSize={36}>
                 {byState.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
               </Bar>
             </BarChart>
@@ -171,7 +171,7 @@ export default function AnalyticsPage({ scope }: { scope: 'manufacturer' | 'admi
         <ChartCard title="Complaint status distribution" description="Where every case currently sits" height={260}>
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
-              <Pie data={statusDist} dataKey="value" nameKey="name" innerRadius={55} outerRadius={90} paddingAngle={2} strokeWidth={0}>
+              <Pie animationDuration={450} data={statusDist} dataKey="value" nameKey="name" innerRadius={55} outerRadius={90} paddingAngle={2} strokeWidth={0}>
                 {statusDist.map((entry, i) => (
                   <Cell key={entry.name} fill={entry.tone === 'emerald' ? '#16794A' : entry.tone === 'amber' ? '#A65D00' : entry.tone === 'red' ? '#C83232' : entry.tone === 'violet' ? '#4E6785' : entry.tone === 'cyan' ? '#225CC7' : entry.tone === 'blue' ? '#1649B8' : '#98A1AB'} />
                 ))}
@@ -229,7 +229,7 @@ export default function AnalyticsPage({ scope }: { scope: 'manufacturer' | 'admi
                 <XAxis dataKey="label" tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} />
                 <YAxis domain={[1, 5]} tick={{ fontSize: 11, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} />
                 <RTooltip contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: 12, fontSize: 12 }} />
-                <Line type="monotone" dataKey="csat" name="CSAT" stroke="hsl(var(--chart-3))" strokeWidth={2.5} dot={{ r: 3 }} />
+                <Line animationDuration={450} type="monotone" dataKey="csat" name="CSAT" stroke="hsl(var(--chart-3))" strokeWidth={2.5} dot={{ r: 3 }} />
               </LineChart>
             </ResponsiveContainer>
           </ChartCard>
