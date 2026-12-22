@@ -245,7 +245,7 @@ export default function ManufacturerOverview() {
                 <RTooltip contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: 12, fontSize: 12 }} />
                 <Bar animationDuration={450} dataKey="value" name="Open" radius={[8, 8, 0, 0]} barSize={28}>
                   {byPriority.map((entry) => (
-                    <Cell key={entry.key} fill={entry.key === 'emergency' ? '#C83232' : entry.key === 'critical' ? '#B02A2A' : entry.key === 'high' ? '#A65D00' : entry.key === 'medium' ? '#1649B8' : '#98A1AB'} />
+                    <Cell key={entry.key} fill={entry.key === 'emergency' ? '#EF4444' : entry.key === 'critical' ? '#DC2626' : entry.key === 'high' ? '#F59E0B' : entry.key === 'medium' ? '#0D9488' : '#94A3B8'} />
                   ))}
                 </Bar>
               </BarChart>

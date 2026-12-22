@@ -148,7 +148,7 @@ export default function AnalyticsPage({ scope }: { scope: 'manufacturer' | 'admi
               <YAxis type="category" dataKey="name" width={150} tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }} axisLine={false} tickLine={false} />
               <RTooltip contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: 12, fontSize: 12 }} />
               <Bar animationDuration={450} dataKey="total" name="Complaints" radius={[0, 8, 8, 0]} barSize={14}>
-                {byCategory.map((entry, i) => <Cell key={entry.code} fill={entry.safety ? '#C83232' : COLORS[i % COLORS.length]} />)}
+                {byCategory.map((entry, i) => <Cell key={entry.code} fill={entry.safety ? '#EF4444' : COLORS[i % COLORS.length]} />)}
               </Bar>
             </BarChart>
           </ResponsiveContainer>
@@ -173,7 +173,7 @@ export default function AnalyticsPage({ scope }: { scope: 'manufacturer' | 'admi
             <PieChart>
               <Pie animationDuration={450} data={statusDist} dataKey="value" nameKey="name" innerRadius={55} outerRadius={90} paddingAngle={2} strokeWidth={0}>
                 {statusDist.map((entry, i) => (
-                  <Cell key={entry.name} fill={entry.tone === 'emerald' ? '#16794A' : entry.tone === 'amber' ? '#A65D00' : entry.tone === 'red' ? '#C83232' : entry.tone === 'violet' ? '#4E6785' : entry.tone === 'cyan' ? '#225CC7' : entry.tone === 'blue' ? '#1649B8' : '#98A1AB'} />
+                  <Cell key={entry.name} fill={entry.tone === 'emerald' ? '#10B981' : entry.tone === 'amber' ? '#F59E0B' : entry.tone === 'red' ? '#EF4444' : entry.tone === 'violet' ? '#6366F1' : entry.tone === 'cyan' ? '#0EA5E9' : entry.tone === 'blue' ? '#0D9488' : '#94A3B8'} />
                 ))}
               </Pie>
               <RTooltip contentStyle={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: 12, fontSize: 12 }} />

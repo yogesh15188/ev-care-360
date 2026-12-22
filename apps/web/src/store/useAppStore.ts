@@ -32,7 +32,7 @@ import type {
 import { addDays, addMinutes, normalizeRegistration, uid } from '@/lib/utils';
 import { signOutFirebase } from '@/lib/firebase';
 
-const DB_KEY = 'evcare360.demo.db.v5';
+const DB_KEY = 'evcare360.demo.db.v6';
 const SESSION_KEY = 'evcare360.demo.session.v1';
 const LANG_KEY = 'evcare360.lang';
 

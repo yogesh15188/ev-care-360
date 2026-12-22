@@ -273,7 +273,7 @@ export default function PortalLogin({ portalKey }: { portalKey: string }) {
   return (
     <div className="min-h-screen bg-background lg:grid lg:grid-cols-[55fr_45fr]">
       {/* Photography panel (desktop) */}
-      <aside className="relative hidden overflow-hidden bg-[#0D0F12] lg:block">
+      <aside className="relative hidden overflow-hidden bg-[#0B0F19] lg:block">
         <img src={portal.photo} alt="" className="absolute inset-0 h-full w-full object-cover" fetchPriority="high" />
         <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#0A0C0E]/70 to-transparent" />
         <div className="relative flex h-full flex-col justify-between p-10 xl:p-12">
@@ -284,13 +284,13 @@ export default function PortalLogin({ portalKey }: { portalKey: string }) {
             </span>
           </div>
           <div className="max-w-[560px] rounded-[18px] border border-white/10 bg-[#0A0C0E]/88 p-7 backdrop-blur-md">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FFD24A]">{portal.label} · EV Care 360</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#5EEAD4]">{portal.label} · EV Care 360</p>
             <h1 className="mt-3 font-display text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] text-white xl:text-[40px]">{portal.heading}</h1>
             <p className="mt-3 text-[14.5px] leading-relaxed text-white/65">{portal.blurb}</p>
             <ul className="mt-6 space-y-2.5">
               {portal.bullets.map((b) => (
                 <li key={b} className="flex items-center gap-2.5 text-[13px] text-white/80">
-                  <CheckCircle2 className="size-3.5 shrink-0 text-[#FFD24A]" /> {b}
+                  <CheckCircle2 className="size-3.5 shrink-0 text-[#5EEAD4]" /> {b}
                 </li>
               ))}
             </ul>
@@ -302,7 +302,7 @@ export default function PortalLogin({ portalKey }: { portalKey: string }) {
       {/* Auth column */}
       <div className="flex min-h-screen flex-col">
         {/* Mobile photo header */}
-        <div className="relative h-44 overflow-hidden bg-[#0D0F12] sm:h-52 lg:hidden">
+        <div className="relative h-44 overflow-hidden bg-[#0B0F19] sm:h-52 lg:hidden">
           <img src={portal.photo} alt="" className="absolute inset-0 h-full w-full object-cover object-center" fetchPriority="high" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0A0C0E] via-[#0A0C0E]/55 to-[#0A0C0E]/25" />
           <div className="relative flex h-full flex-col justify-between p-5">
@@ -455,7 +455,7 @@ export default function PortalLogin({ portalKey }: { portalKey: string }) {
                 <div className="divide-y divide-border/70 overflow-hidden rounded-[12px] border border-border bg-card">
                   {demoAccounts.map((acc) => (
                     <button key={acc.id} onClick={() => finishDemo(acc.id)} className="flex w-full items-center gap-3 px-4 py-3 text-left transition-colors duration-150 hover:bg-muted/50">
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-[9px] bg-[#101214] text-[11px] font-semibold text-white">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-[9px] bg-[#0D9488] text-[11px] font-semibold text-white">
                         {acc.full_name.split(' ').map((n) => n[0]).join('').slice(0, 2)}
                       </span>
                       <span className="min-w-0 flex-1">

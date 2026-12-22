@@ -291,10 +291,10 @@ export default function Landing() {
       </section>
 
       {/* Security */}
-      <section id="security" className="bg-[#101214] text-[#F4F6F8]">
+      <section id="security" className="bg-[#0B0F19] text-[#F9FAFB]">
         <div className="mx-auto grid max-w-[1200px] gap-12 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_1fr] lg:items-center lg:py-20">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FFD24A]">Security &amp; access control</p>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5EEAD4]">Security &amp; access control</p>
             <h2 className="mt-3 font-display text-[28px] font-semibold tracking-[-0.025em] sm:text-[34px]">Trust is enforced below the interface.</h2>
             <p className="mt-4 max-w-lg text-[14.5px] leading-relaxed text-[#A9B2BE]">
               Firebase Authentication is the identity provider; Supabase verifies Firebase ID tokens through its third-party auth integration. Roles, organisation memberships and every data boundary live in PostgreSQL and drive Row Level Security.
@@ -302,7 +302,7 @@ export default function Landing() {
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
               {TRUST.map((item) => (
                 <div key={item.label} className="flex items-center gap-3 rounded-[10px] border border-white/[0.08] bg-white/[0.03] px-4 py-3">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-white/[0.06] text-[#FFD24A] [&_svg]:size-4 [&_svg]:stroke-[1.8]">{item.icon}</span>
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-white/[0.06] text-[#5EEAD4] [&_svg]:size-4 [&_svg]:stroke-[1.8]">{item.icon}</span>
                   <span className="text-[12.5px] leading-snug text-[#D7DCE3]">{item.label}</span>
                 </div>
               ))}
@@ -310,7 +310,7 @@ export default function Landing() {
           </div>
           <div className="overflow-hidden rounded-[14px] border border-white/[0.08] bg-[#0A0C0E]">
             <div className="flex items-center gap-2 border-b border-white/[0.07] px-4 py-3">
-              <span className="size-2.5 rounded-full bg-[#C83232]/80" />
+              <span className="size-2.5 rounded-full bg-[#EF4444]/80" />
               <span className="size-2.5 rounded-full bg-[#A65D00]/80" />
               <span className="size-2.5 rounded-full bg-[#16794A]/80" />
               <span className="ml-2 font-mono text-[11px] text-[#7C8794]">rls_policies.sql</span>

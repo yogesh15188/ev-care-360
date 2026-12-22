@@ -8,118 +8,119 @@
 @tailwind utilities;
 
 /* =============================================================================
-   EV Care 360 — Design tokens v3 (Yellow · White · Carbon)
-   Premium automotive yellow (#F5B800 light / #FFD24A dark) on pure white and
-   carbon surfaces. Status colours remain semantic: success green, amber warning,
-   critical red, information blue. The sidebar follows the active theme.
+   EV Care 360 — Design tokens v4 (Enterprise SaaS · Electric Teal)
+   Clean enterprise aesthetic: slate canvas (#F8FAFC light / #0B0F19 dark),
+   white cards on 1px #E2E8F0 borders, soft elevation, Electric Teal primary
+   (#0D9488 / #10B981), Crimson for emergency & SLA breach (#EF4444 / #FEF2F2),
+   Amber for high priority (#F59E0B), Slate for neutral (#64748B).
    ============================================================================= */
 @layer base {
   :root {
-    /* Surfaces — white */
-    --background: 42 50% 95.5%;       /* Cream White #FAF6EC */
-    --foreground: 210 9% 7%;          /* Carbon Black #101214 */
-    --card: 0 0% 100%;                /* Pure White cards on cream canvas */
-    --card-foreground: 210 9% 7%;
+    /* Surfaces — slate canvas + white cards */
+    --background: 210 40% 98%;        /* #F8FAFC */
+    --foreground: 222 47% 11%;        /* #0F172A */
+    --card: 0 0% 100%;                /* #FFFFFF */
+    --card-foreground: 222 47% 11%;
     --popover: 0 0% 100%;
-    --popover-foreground: 210 9% 7%;
-    --secondary: 43 40% 92%;          /* Warm cream #F2ECDD */
-    --secondary-foreground: 210 9% 7%;
-    --muted: 43 40% 92%;
-    --muted-foreground: 38 12% 33%;   /* Warm taupe #5E574A */
+    --popover-foreground: 222 47% 11%;
+    --secondary: 210 40% 96.1%;       /* #F1F5F9 */
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96.1%;           /* #F1F5F9 */
+    --muted-foreground: 215 16% 47%;  /* #64748B */
 
-    /* Brand — automotive yellow */
-    --primary: 45 96% 48%;            /* Automotive Yellow #F5B800 */
-    --primary-foreground: 210 9% 7%;  /* Carbon text on yellow (high contrast) */
-    --primary-soft: 46 100% 91%;      /* Soft yellow tint #FFF4D9 */
-    --primary-ink: 36 92% 30%;        /* Accessible amber for text/icons on white */
-    --accent: 46 100% 90%;
-    --accent-foreground: 36 92% 24%;
-    --ring: 45 96% 45%;
+    /* Brand — Electric Teal */
+    --primary: 175 84% 32%;           /* #0D9488 */
+    --primary-foreground: 0 0% 100%;
+    --primary-soft: 166 76% 97%;      /* #F0FDFA */
+    --primary-ink: 175 77% 26%;       /* #0F766E — accessible teal text on white */
+    --accent: 166 76% 97%;
+    --accent-foreground: 175 77% 26%;
+    --ring: 173 80% 40%;              /* #14B8A6 */
 
-    /* Status (semantic — unchanged) */
-    --destructive: 0 60% 49%;         /* Critical Red #C83232 */
+    /* Status (semantic) */
+    --destructive: 0 84% 60%;         /* #EF4444 */
     --destructive-foreground: 0 0% 100%;
-    --success: 152 69% 28%;           /* Success Green #16794A */
+    --success: 160 84% 39%;           /* #10B981 */
     --success-foreground: 0 0% 100%;
-    --warning: 34 100% 33%;           /* Warning Amber #A65D00 */
-    --warning-foreground: 0 0% 100%;
-    --info: 219 71% 46%;              /* Information Blue #225CC7 */
+    --warning: 38 92% 50%;            /* #F59E0B */
+    --warning-foreground: 222 47% 11%;
+    --info: 199 89% 48%;              /* #0EA5E9 */
     --info-foreground: 0 0% 100%;
 
     /* Lines & radii */
-    --border: 42 28% 85%;             /* Warm cream border #E6DFCE */
-    --input: 42 24% 80%;
+    --border: 214 32% 91%;            /* #E2E8F0 */
+    --input: 213 27% 84%;
     --radius: 0.75rem;
 
-    /* Charts — yellow-led, restrained */
-    --chart-1: 45 96% 48%;            /* #F5B800 */
-    --chart-2: 32 88% 44%;            /* #D97706 */
-    --chart-3: 152 69% 28%;           /* #16794A */
-    --chart-4: 219 71% 46%;           /* #225CC7 */
-    --chart-5: 0 60% 49%;             /* #C83232 */
-    --chart-6: 40 8% 45%;             /* warm graphite */
+    /* Charts — teal-led, restrained */
+    --chart-1: 175 84% 32%;           /* #0D9488 received */
+    --chart-2: 160 84% 39%;           /* #10B981 resolved */
+    --chart-3: 38 92% 50%;            /* #F59E0B escalated */
+    --chart-4: 215 16% 47%;           /* #64748B */
+    --chart-5: 0 84% 60%;             /* #EF4444 */
+    --chart-6: 199 89% 48%;           /* #0EA5E9 */
 
-    /* Sidebar — light theme: white panel (follows the theme) */
-    --sidebar: #fffdf7;
-    --sidebar-foreground: #101214;
-    --sidebar-muted: #625b4e;
-    --sidebar-border: #e8e1d1;
-    --sidebar-hover: #f6f0e2;
-    --sidebar-active-bg: #fdeec0;
-    --sidebar-active-fg: #101214;
-    --sidebar-card: #f9f4e7;
-    --sidebar-chip: #f3ede0;
+    /* Sidebar — light theme: white panel */
+    --sidebar: #ffffff;
+    --sidebar-foreground: #0f172a;
+    --sidebar-muted: #64748b;
+    --sidebar-border: #e2e8f0;
+    --sidebar-hover: #f8fafc;
+    --sidebar-active-bg: #f0fdfa;
+    --sidebar-active-fg: #0f766e;
+    --sidebar-card: #f8fafc;
+    --sidebar-chip: #f1f5f9;
 
     color-scheme: light;
   }
 
   .dark {
-    --background: 216 13% 6%;         /* Obsidian Black #0D0F12 */
-    --foreground: 210 20% 96%;        /* Pearl White #F4F6F8 */
-    --card: 218 15% 10.5%;            /* Carbon Surface #171A1F */
-    --card-foreground: 210 20% 96%;
-    --popover: 218 15% 11.5%;
-    --popover-foreground: 210 20% 96%;
-    --secondary: 216 15% 15%;
-    --secondary-foreground: 210 20% 96%;
-    --muted: 216 15% 14.5%;
-    --muted-foreground: 214 11% 62%;  /* Titanium Grey #929BA8 */
+    --background: 223 39% 7%;         /* #0B0F19 */
+    --foreground: 210 40% 98%;        /* #F9FAFB */
+    --card: 221 39% 11%;              /* #111827 */
+    --card-foreground: 210 40% 98%;
+    --popover: 221 39% 13%;
+    --popover-foreground: 210 40% 98%;
+    --secondary: 215 28% 17%;         /* #1F2937 */
+    --secondary-foreground: 210 40% 98%;
+    --muted: 222 39% 15%;             /* #172033 */
+    --muted-foreground: 215 20% 65%;  /* #94A3B8 */
 
-    --primary: 45 100% 64%;           /* Signature Yellow #FFD24A */
-    --primary-foreground: 220 40% 8%;
-    --primary-soft: 45 45% 15%;
-    --primary-ink: 45 100% 66%;
-    --accent: 45 25% 15%;
-    --accent-foreground: 45 100% 78%;
-    --ring: 45 100% 60%;
+    --primary: 172 66% 50%;           /* #2DD4BF */
+    --primary-foreground: 223 39% 7%;
+    --primary-soft: 175 60% 12%;
+    --primary-ink: 172 66% 74%;       /* #5EEAD4 */
+    --accent: 175 55% 13%;
+    --accent-foreground: 172 66% 74%;
+    --ring: 172 66% 50%;
 
-    --destructive: 0 62% 58%;
-    --destructive-foreground: 0 0% 100%;
-    --success: 152 50% 44%;
-    --success-foreground: 0 0% 100%;
-    --warning: 34 72% 54%;
-    --warning-foreground: 220 40% 8%;
-    --info: 218 76% 65%;
-    --info-foreground: 220 45% 9%;
+    --destructive: 0 91% 71%;         /* #F87171 */
+    --destructive-foreground: 222 47% 7%;
+    --success: 160 60% 55%;           /* #34D399 */
+    --success-foreground: 222 47% 7%;
+    --warning: 43 96% 56%;            /* #FBBF24 */
+    --warning-foreground: 222 47% 7%;
+    --info: 198 93% 60%;              /* #38BDF8 */
+    --info-foreground: 222 47% 7%;
 
-    --border: 216 14% 19%;
-    --input: 216 14% 23%;
+    --border: 215 28% 17%;            /* #1F2937 */
+    --input: 215 25% 27%;
 
-    --chart-1: 45 100% 62%;
-    --chart-2: 32 86% 60%;
-    --chart-3: 152 50% 46%;
-    --chart-4: 218 76% 65%;
-    --chart-5: 0 64% 62%;
-    --chart-6: 214 15% 64%;
+    --chart-1: 172 66% 50%;           /* #2DD4BF */
+    --chart-2: 160 60% 55%;           /* #34D399 */
+    --chart-3: 43 96% 56%;            /* #FBBF24 */
+    --chart-4: 215 20% 65%;           /* #94A3B8 */
+    --chart-5: 0 91% 71%;             /* #F87171 */
+    --chart-6: 198 93% 60%;           /* #38BDF8 */
 
-    /* Sidebar — dark theme: obsidian panel (follows the theme) */
-    --sidebar: #0d0f12;
-    --sidebar-foreground: #f4f6f8;
-    --sidebar-muted: #9aa2ad;
+    /* Sidebar — dark theme: obsidian panel */
+    --sidebar: #0b0f19;
+    --sidebar-foreground: #f9fafb;
+    --sidebar-muted: #94a3b8;
     --sidebar-border: rgba(255, 255, 255, 0.08);
     --sidebar-hover: rgba(255, 255, 255, 0.05);
-    --sidebar-active-bg: rgba(255, 210, 74, 0.16);
-    --sidebar-active-fg: #ffffff;
+    --sidebar-active-bg: rgba(45, 212, 191, 0.12);
+    --sidebar-active-fg: #5eead4;
     --sidebar-card: rgba(255, 255, 255, 0.04);
     --sidebar-chip: rgba(255, 255, 255, 0.07);
 
@@ -176,17 +177,17 @@
 
 @layer components {
   .surface {
-    @apply rounded-[14px] border border-border bg-card text-card-foreground shadow-soft;
+    @apply rounded-xl border border-border bg-card text-card-foreground shadow-soft;
   }
   .surface-flat {
-    @apply rounded-[14px] border border-border bg-card text-card-foreground;
+    @apply rounded-xl border border-border bg-card text-card-foreground;
   }
   .surface-studio {
-    @apply relative overflow-hidden rounded-[18px] border border-border;
-    background: linear-gradient(180deg, hsl(44 50% 96%) 0%, hsl(42 40% 92%) 62%, hsl(40 30% 87%) 100%);
+    @apply relative overflow-hidden rounded-2xl border border-border;
+    background: linear-gradient(180deg, hsl(210 40% 97%) 0%, hsl(213 30% 93%) 62%, hsl(214 28% 88%) 100%);
   }
   .dark .surface-studio {
-    background: linear-gradient(180deg, #1e232b 0%, #171b21 58%, #12151a 100%);
+    background: linear-gradient(180deg, #16202f 0%, #111827 58%, #0b0f19 100%);
   }
 
   .eyebrow {
@@ -246,7 +247,7 @@
   }
 
   /* ---------------------------------------------------------------- Sidebar
-     Theme-aware: white in light mode, obsidian in dark mode. */
+     Theme-aware: white panel in light mode, obsidian in dark mode. */
   .side-panel {
     background: var(--sidebar);
     color: var(--sidebar-foreground);
@@ -263,8 +264,13 @@
     color: var(--sidebar-muted);
   }
   .side-muted { color: var(--sidebar-muted); }
+  .side-section {
+    @apply px-3 pb-1 pt-4 text-[10px] font-semibold uppercase tracking-[0.11em];
+    color: var(--sidebar-muted);
+    opacity: 0.72;
+  }
   .side-link {
-    @apply relative flex items-center gap-3 rounded-[10px] py-2.5 text-[13.5px] font-medium transition-colors duration-150;
+    @apply relative flex items-center gap-2.5 rounded-[8px] py-2 text-[13px] font-medium leading-5 transition-colors duration-150;
     color: var(--sidebar-muted);
   }
   .side-link:hover {
@@ -281,7 +287,7 @@
   }
   .side-link-active::before {
     content: '';
-    @apply absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-primary;
+    @apply absolute left-0 top-1/2 h-4 w-[3px] -translate-y-1/2 rounded-r-full bg-primary;
   }
 
   .well {
@@ -290,8 +296,8 @@
 
   .bg-hero-mesh {
     background:
-      radial-gradient(60% 70% at 85% 0%, rgb(245 184 0 / 0.10) 0%, transparent 60%),
-      radial-gradient(40% 60% at 10% 100%, rgb(16 18 20 / 0.05) 0%, transparent 60%);
+      radial-gradient(60% 70% at 85% 0%, rgb(13 148 136 / 0.10) 0%, transparent 60%),
+      radial-gradient(40% 60% at 10% 100%, rgb(16 185 129 / 0.06) 0%, transparent 60%);
   }
 }
 
@@ -302,15 +308,14 @@
   .touch-target { min-height: 44px; }
   .safe-bottom { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
 
-  /* Accessible brand text: deep amber on white surfaces, signature yellow on dark.
-     Yellow fills (bg-primary) keep carbon text via --primary-foreground. */
+  /* Accessible brand text: deep teal on light surfaces, bright teal on dark. */
   .text-primary { color: hsl(var(--primary-ink)); }
   .hover\:text-primary:hover { color: hsl(var(--primary-ink)); }
   .group:hover .group-hover\:text-primary { color: hsl(var(--primary-ink)); }
 }
 
 /* =============================================================================
-   Splash (web) — instant paint, fades out as soon as React mounts. No artificial delay.
+   Splash (web) — instant paint, fades out as soon as React mounts.
    ============================================================================= */
 #evcare-splash {
   position: fixed;
@@ -321,19 +326,19 @@
   align-items: center;
   justify-content: center;
   gap: 14px;
-  background: #faf6ec;
-  color: #101214;
+  background: #f8fafc;
+  color: #0f172a;
   transition: opacity 220ms ease;
 }
 html.dark #evcare-splash {
-  background: #0d0f12;
-  color: #f4f6f8;
+  background: #0b0f19;
+  color: #f9fafb;
 }
 #evcare-splash .splash-wordmark {
-  font-family: 'Manrope Variable', Manrope, 'Inter Variable', sans-serif;
+  font-family: 'Inter Variable', Inter, sans-serif;
   font-size: 22px;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 #evcare-splash .splash-tagline {
   font-family: 'Inter Variable', Inter, sans-serif;
@@ -359,7 +364,7 @@ html.splash-hide #evcare-splash {
 }
 
 /* =============================================================================
-   v2.1 — Smoothness & modern interaction polish
+   Smoothness & modern interaction polish
    ============================================================================= */
 @layer base {
   h1, h2, h3 {
@@ -368,7 +373,6 @@ html.splash-hide #evcare-splash {
   section[id] {
     scroll-margin-top: 84px;
   }
-  /* Refined global scrollbars */
   * {
     scrollbar-width: thin;
     scrollbar-color: hsl(var(--border)) transparent;
@@ -395,7 +399,6 @@ html.splash-hide #evcare-splash {
 }
 
 @layer components {
-  /* Theme switch: 220ms colour cross-fade applied only while toggling */
   html.theme-anim,
   html.theme-anim *,
   html.theme-anim *::before,
@@ -408,10 +411,9 @@ html.splash-hide #evcare-splash {
       stroke 220ms ease !important;
   }
 
-  /* Subtle page enter — starts visible enough that content never looks missing */
   @keyframes evc-page-enter {
     from {
-      opacity: 0.86;
+      opacity: 0.88;
       transform: translateY(4px);
     }
     to {
@@ -420,10 +422,9 @@ html.splash-hide #evcare-splash {
     }
   }
   .page-enter {
-    animation: evc-page-enter 220ms cubic-bezier(0.22, 0.8, 0.3, 1) both;
+    animation: evc-page-enter 210ms cubic-bezier(0.22, 0.8, 0.3, 1) both;
   }
 
-  /* Slim route progress line at the top of the viewport */
   @keyframes evc-route-progress {
     0% {
       transform: scaleX(0);
@@ -444,12 +445,11 @@ html.splash-hide #evcare-splash {
     z-index: 70;
     height: 2px;
     transform-origin: 0 50%;
-    background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--info)));
-    animation: evc-route-progress 560ms cubic-bezier(0.22, 0.8, 0.3, 1) both;
+    background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--success)));
+    animation: evc-route-progress 520ms cubic-bezier(0.22, 0.8, 0.3, 1) both;
     pointer-events: none;
   }
 
-  /* Interactive card lift used by quick actions and list rows */
   .hover-lift {
     transition:
       transform 160ms ease,
@@ -459,10 +459,10 @@ html.splash-hide #evcare-splash {
   }
   .hover-lift:hover {
     transform: translateY(-1px);
-    box-shadow: 0 2px 4px 0 rgb(16 18 20 / 0.05), 0 16px 36px -14px rgb(16 18 20 / 0.18);
+    box-shadow: 0 2px 4px 0 rgb(15 23 42 / 0.04), 0 12px 28px -12px rgb(15 23 42 / 0.14);
   }
   .hover-lift:active {
-    transform: scale(0.992);
+    transform: scale(0.994);
   }
 }
 

@@ -29,10 +29,16 @@ export default function ComplaintList({ scope }: { scope: Scope }) {
   const [status, setStatus] = React.useState<'all' | 'open' | 'overdue' | 'resolved' | 'closed' | 'draft' | ComplaintStatus>(
     initialStatus && ['all', 'open', 'overdue', 'resolved', 'closed', 'draft'].includes(initialStatus) ? (initialStatus as 'all' | 'open' | 'overdue' | 'resolved' | 'closed' | 'draft') : 'all',
   );
-  const [priority, setPriority] = React.useState<'all' | Priority>('all');
+  const initialPriority = params.get('priority');
+  const [priority, setPriority] = React.useState<'all' | Priority>(
+    initialPriority && ['emergency', 'critical', 'high', 'medium', 'low'].includes(initialPriority) ? (initialPriority as Priority) : 'all',
+  );
   const [categoryId, setCategoryId] = React.useState('all');
   const [dealershipId, setDealershipId] = React.useState('all');
-  const [slaFilter, setSlaFilter] = React.useState<'all' | 'breached' | 'at_risk'>('all');
+  const initialSla = params.get('sla');
+  const [slaFilter, setSlaFilter] = React.useState<'all' | 'breached' | 'at_risk'>(
+    initialSla === 'breached' || initialSla === 'at_risk' ? initialSla : 'all',
+  );
   const [sort, setSort] = React.useState<'newest' | 'priority' | 'sla'>('newest');
   const [page, setPage] = React.useState(1);
   const [showFilters, setShowFilters] = React.useState(false);

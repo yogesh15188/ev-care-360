@@ -2,16 +2,14 @@ import type { Config } from 'tailwindcss';
 import animate from 'tailwindcss-animate';
 
 /**
- * EV Care 360 — Design tokens (v2 · Premium Automotive Minimalism)
+ * EV Care 360 — Design tokens (v4 · Enterprise SaaS · Electric Teal)
  *
- * Palette: Porcelain White #F7F8FA · Pure White #FFFFFF · Carbon Black #101214 · Graphite #24282D
- *          Steel Grey #66717D · Platinum Grey #E3E6EA · Deep Automotive Blue #1649B8 · Midnight Navy #102444
- *          Ice Blue #EAF1FC · Obsidian #0D0F12 · Carbon Surface #171A1F · Elevated Graphite #20242B
- *          Titanium Grey #929BA8 · Pearl White #F4F6F8 · Signature Blue #79A9FF
- * Status:  Success #16794A · Warning #A65D00 · Critical #C83232 · Information #225CC7
+ * Canvas #F8FAFC · Cards #FFFFFF with 1px #E2E8F0 borders · Dark #0B0F19 / #111827
+ * Accents: Electric Teal #0D9488 / Emerald #10B981 · Crimson #EF4444 (#FEF2F2 tint)
+ *          Amber #F59E0B · Slate #64748B. Inter with tabular-nums KPIs.
  *
  * Tailwind's default blue/sky/cyan/emerald/amber/red/violet ramps are intentionally
- * overridden with the automotive palette so every existing utility class resolves
+ * overridden with the enterprise palette so every existing utility class resolves
  * to the new identity without changing business components.
  */
 export default {
@@ -22,7 +20,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ['"Inter Variable"', 'Inter', '"Noto Sans Tamil"', 'system-ui', 'sans-serif'],
-        display: ['"Manrope Variable"', 'Manrope', '"Noto Sans Tamil"', '"Inter Variable"', 'sans-serif'],
+        display: ['"Inter Variable"', 'Inter', '"Noto Sans Tamil"', 'system-ui', 'sans-serif'],
         tamil: ['"Noto Sans Tamil"', '"Inter Variable"', 'sans-serif'],
       },
       colors: {
@@ -42,42 +40,43 @@ export default {
         popover: { DEFAULT: 'hsl(var(--popover))', foreground: 'hsl(var(--popover-foreground))' },
         card: { DEFAULT: 'hsl(var(--card))', foreground: 'hsl(var(--card-foreground))' },
 
-        // Automotive brand palette (kept as names for existing components)
-        electric: { 50: '#FFFBE6', 100: '#FFF3BF', 200: '#FFE58A', 300: '#FFD24A', 400: '#F9C21F', 500: '#F5B800', 600: '#D99F00', 700: '#A87A00', 800: '#7D5B00', 900: '#5C4300', DEFAULT: '#F5B800' },
-        navy: { 50: '#F7F8FA', 100: '#E9EBEE', 200: '#D2D6DC', 300: '#AAB2BC', 400: '#7C8794', 500: '#515B68', 600: '#363D47', 700: '#24282D', 800: '#171A1F', 900: '#101214', 950: '#0A0C0E', DEFAULT: '#101214' },
-        cyan: { 50: '#F0F4FB', 100: '#DFE9F7', 200: '#C2D3EF', 300: '#99B5E1', 400: '#6390D3', 500: '#3367B8', 600: '#225CC7', 700: '#1B4BA6', DEFAULT: '#225CC7' },
-        emerald: { 50: '#EDF7F1', 100: '#D6EEE0', 200: '#AEDDC4', 300: '#7BC6A0', 400: '#45A87A', 500: '#1F8A58', 600: '#16794A', 700: '#11603A', 800: '#0E4C2F', 900: '#0B3D26', DEFAULT: '#16794A' },
-        amber: { 50: '#FDF6EC', 100: '#FAE9D2', 200: '#F3D2A3', 300: '#E8B36B', 400: '#D98F2E', 500: '#B86A05', 600: '#A65D00', 700: '#854B00', 800: '#6A3C03', 900: '#573206', DEFAULT: '#A65D00' },
-        red: { 50: '#FCF3F3', 100: '#F9E3E3', 200: '#F2C6C6', 300: '#E69B9B', 400: '#DA6A6A', 500: '#C83232', 600: '#B02A2A', 700: '#922323', 800: '#771F1F', 900: '#621B1B', DEFAULT: '#C83232' },
-        violet: { 50: '#F1F4F8', 100: '#E2E8F0', 200: '#C6D2E0', 300: '#9FB2C8', 400: '#7189A5', 500: '#4E6785', 600: '#3E5675', 700: '#32465F', 800: '#2A3A4F', 900: '#232F3F', DEFAULT: '#3E5675' },
-        blue: { 50: '#EEF4FE', 100: '#DCE7FB', 200: '#B9CCF4', 300: '#8FAEEA', 400: '#5B8EEA', 500: '#2F63D0', 600: '#1649B8', 700: '#123C99', 800: '#102F75', 900: '#0E285F', DEFAULT: '#1649B8' },
-        sky: { 50: '#F0F5FC', 100: '#E0ECFA', 200: '#C0D6F3', 300: '#97BAE8', 400: '#5F92DA', 500: '#2F6BC4', 600: '#225CC7', 700: '#1B4BA6', 800: '#163C85', 900: '#142F63', DEFAULT: '#225CC7' },
-        slate: { 50: '#F7F8FA', 100: '#F0F2F5', 200: '#E3E6EA', 300: '#CBD0D7', 400: '#98A1AB', 500: '#66717D', 600: '#4C5560', 700: '#363D47', 800: '#24282D', 900: '#171A1F', 950: '#0D0F12', DEFAULT: '#66717D' },
+        // Enterprise brand ramp (kept as names for existing components)
+        electric: { 50: '#F0FDFA', 100: '#CCFBF1', 200: '#99F6E4', 300: '#5EEAD4', 400: '#2DD4BF', 500: '#14B8A6', 600: '#0D9488', 700: '#0F766E', 800: '#115E59', 900: '#134E4A', DEFAULT: '#0D9488' },
+        navy: { 50: '#F8FAFC', 100: '#F1F5F9', 200: '#E2E8F0', 300: '#CBD5E1', 400: '#94A3B8', 500: '#64748B', 600: '#475569', 700: '#334155', 800: '#1F2937', 900: '#111827', 950: '#0B0F19', DEFAULT: '#0B0F19' },
+        cyan: { 50: '#F0FDFA', 100: '#CCFBF1', 200: '#99F6E4', 300: '#5EEAD4', 400: '#2DD4BF', 500: '#14B8A6', 600: '#0D9488', 700: '#0F766E', 800: '#115E59', 900: '#134E4A', DEFAULT: '#0D9488' },
+        emerald: { 50: '#ECFDF5', 100: '#D1FAE5', 200: '#A7F3D0', 300: '#6EE7B7', 400: '#34D399', 500: '#10B981', 600: '#059669', 700: '#047857', 800: '#065F46', 900: '#064E3B', DEFAULT: '#10B981' },
+        amber: { 50: '#FFFBEB', 100: '#FEF3C7', 200: '#FDE68A', 300: '#FCD34D', 400: '#FBBF24', 500: '#F59E0B', 600: '#D97706', 700: '#B45309', 800: '#92400E', 900: '#78350F', DEFAULT: '#F59E0B' },
+        red: { 50: '#FEF2F2', 100: '#FEE2E2', 200: '#FECACA', 300: '#FCA5A5', 400: '#F87171', 500: '#EF4444', 600: '#DC2626', 700: '#B91C1C', 800: '#991B1B', 900: '#7F1D1D', DEFAULT: '#EF4444' },
+        violet: { 50: '#EEF2FF', 100: '#E0E7FF', 200: '#C7D2FE', 300: '#A5B4FC', 400: '#818CF8', 500: '#6366F1', 600: '#4F46E5', 700: '#4338CA', 800: '#3730A3', 900: '#312E81', DEFAULT: '#6366F1' },
+        blue: { 50: '#EFF6FF', 100: '#DBEAFE', 200: '#BFDBFE', 300: '#93C5FD', 400: '#60A5FA', 500: '#3B82F6', 600: '#2563EB', 700: '#1D4ED8', 800: '#1E40AF', 900: '#1E3A8A', DEFAULT: '#3B82F6' },
+        sky: { 50: '#F0F9FF', 100: '#E0F2FE', 200: '#BAE6FD', 300: '#7DD3FC', 400: '#38BDF8', 500: '#0EA5E9', 600: '#0284C7', 700: '#0369A1', 800: '#075985', 900: '#0C4A6E', DEFAULT: '#0EA5E9' },
+        slate: { 50: '#F8FAFC', 100: '#F1F5F9', 200: '#E2E8F0', 300: '#CBD5E1', 400: '#94A3B8', 500: '#64748B', 600: '#475569', 700: '#334155', 800: '#1F2937', 900: '#0F172A', 950: '#0B0F19', DEFAULT: '#64748B' },
       },
       borderRadius: {
-        lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
-        xl: 'calc(var(--radius) + 4px)',
-        '2xl': 'calc(var(--radius) + 6px)',
+        sm: '0.25rem',
+        DEFAULT: '0.375rem',
+        md: '0.375rem',
+        lg: '0.5rem',
+        xl: '0.75rem',
+        '2xl': '1rem',
       },
       boxShadow: {
-        soft: '0 1px 2px 0 rgb(16 18 20 / 0.04), 0 4px 14px -6px rgb(16 18 20 / 0.08)',
-        lift: '0 2px 4px 0 rgb(16 18 20 / 0.05), 0 16px 36px -14px rgb(16 18 20 / 0.18)',
+        soft: '0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.04)',
+        lift: '0 4px 6px -1px rgb(15 23 42 / 0.05), 0 14px 30px -12px rgb(15 23 42 / 0.14)',
         glow: '0 0 0 1px hsl(var(--primary) / 0.28)',
         'inner-line': 'inset 0 1px 0 0 rgb(255 255 255 / 0.05)',
       },
       backgroundImage: {
         'grid-light':
-          'linear-gradient(to right, rgb(16 18 20 / 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgb(16 18 20 / 0.035) 1px, transparent 1px)',
+          'linear-gradient(to right, rgb(15 23 42 / 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgb(15 23 42 / 0.035) 1px, transparent 1px)',
         'grid-dark': 'linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px)',
-        'hero-glow': 'radial-gradient(70% 80% at 80% 0%, rgb(245 184 0 / 0.12) 0%, transparent 60%)',
+        'hero-glow': 'radial-gradient(70% 80% at 80% 0%, rgb(13 148 136 / 0.12) 0%, transparent 60%)',
       },
       keyframes: {
         'pulse-ring': {
-          '0%': { boxShadow: '0 0 0 0 rgb(200 50 50 / 0.35)' },
-          '70%': { boxShadow: '0 0 0 8px rgb(200 50 50 / 0)' },
-          '100%': { boxShadow: '0 0 0 0 rgb(200 50 50 / 0)' },
+          '0%': { boxShadow: '0 0 0 0 rgb(239 68 68 / 0.35)' },
+          '70%': { boxShadow: '0 0 0 8px rgb(239 68 68 / 0)' },
+          '100%': { boxShadow: '0 0 0 0 rgb(239 68 68 / 0)' },
         },
         shimmer: { '100%': { transform: 'translateX(100%)' } },
       },

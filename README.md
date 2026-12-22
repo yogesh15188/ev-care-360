@@ -18,7 +18,7 @@ Initial demonstration manufacturer: **Tata Motors Electric Vehicles** (Tiago.ev 
 | Dealership Portal | https://ev-care-360.netlify.app/login/dealership |
 | Manufacturer Portal | https://ev-care-360.netlify.app/login/manufacturer |
 | Super Admin Console | https://ev-care-360.netlify.app/login/admin |
-| Design system before/after gallery | `artifacts/design/redesign/index.html` |
+| Design system gallery (v4 · Electric Teal) | `artifacts/design/teal/index.html` |
 | Project root | `C:\Users\yoges\ev-care-360` |
 
 ---
@@ -106,7 +106,7 @@ npm install
 npm run dev          # http://localhost:5178
 ```
 
-The dashboard runs in **Demo workspace** mode by default (seeded Tata Motors network, 50+ complaints, live SLA clocks, in-browser persistence) and automatically uses Firebase/Supabase when configured. Demo accounts are listed on each portal page; `?as=` deep links also work: `/app?as=u_cust_1`, `/app?as=u_dealer_cbe`, `/app?as=u_mfr_1`, `/app?as=u_admin`. Super Admin → System Settings → **Reset demo data** restores the seed.
+The dashboard runs in **Demo workspace** mode by default (seeded Tata Motors network, 60 complaints across 11 users, live SLA clocks, in-browser persistence) and automatically uses Firebase/Supabase when configured. Demo accounts are listed on each portal page; `?as=` deep links also work: `/app?as=u_cust_1`, `/app?as=u_dealer_cbe`, `/app?as=u_mfr_1`, `/app?as=u_admin`. Super Admin → System Settings → **Reset demo data** restores the seed.
 
 ### Runtime modes
 
@@ -232,24 +232,26 @@ values ('<firebase-uid>', 'super_admin', 'platform', 'active', 'Platform Owner')
 
 ---
 
-## Design system v2 — Premium Automotive Minimalism
+## Design system v4 — Enterprise SaaS · Electric Teal
 
-- **Colour tokens** (CSS variables + Tailwind, light/dark):
+- **Colour tokens** (CSS variables + Tailwind, light default, dark toggle):
 
 | Role | Light | Dark |
 |---|---|---|
-| Surfaces | Cream White `#FAF6EC` (cards `#FFFDF8`), Warm Cream `#F2ECDD`, Carbon `#101214`, Warm Taupe `#676053`, Cream Border `#E6DFCE` | Obsidian `#0D0F12`, Carbon Surface `#171A1F`, Elevated Graphite `#20242B`, Titanium `#929BA8`, Pearl `#F4F6F8` |
-| Ink | Carbon `#101214`, Graphite `#24282D`, Steel `#66717D` | Pearl `#F4F6F8`, Titanium `#929BA8` |
-| Brand | Automotive Yellow `#F5B800` (dark text on yellow), White `#FFFFFF`, Soft Yellow `#FFF6DE` | Signature Yellow `#FFD24A` |
-| Status | Success `#16794A` · Warning `#A65D00` · Critical `#C83232` · Information `#225CC7` | tuned for dark |
+| Surfaces | Slate canvas `#F8FAFC`, white cards `#FFFFFF`, muted `#F1F5F9`, border `#E2E8F0` | Canvas `#0B0F19`, cards `#111827`, muted `#172033`, border `#1F2937` |
+| Ink | `#0F172A` primary · `#64748B` muted | `#F9FAFB` primary · `#94A3B8` muted |
+| Brand | Electric Teal `#0D9488`, deep teal ink `#0F766E`, soft tint `#F0FDFA` | `#2DD4BF`, ink `#5EEAD4` |
+| Status | Success Emerald `#10B981` · Warning Amber `#F59E0B` · Critical Crimson `#EF4444` (soft tint `#FEF2F2`) · Info Sky `#0EA5E9` · Neutral Slate `#64748B` | tuned for dark |
 
-  The sidebar (`--sidebar*`) follows the active theme: white in light mode, obsidian in dark mode. Text links in the brand colour use an accessible deep amber (`--primary-ink`) on white surfaces and signature yellow on dark surfaces, while yellow fills keep carbon text (`--primary-foreground`). `?theme=light|dark` overrides the theme for previews.
-- **Typography:** Manrope (display) · Inter (body) · Noto Sans Tamil. Scale: hero 34–54px, page titles 24–30px, card titles 15–16px, body 14–16px.
-- **Geometry:** cards 14px · buttons 10px (large 12px) · inputs 10px · badges 7px · 44–48px controls · hairline borders · soft natural shadows.
-- **Brand:** original geometric monogram (open care arc + motion chevron + 360° dot), new favicon, static web splash (`#evcare-splash`) that fades out on mount with no artificial delay.
-- **Photography:** 8 original studio images (7 Tata EV models + dark hero) in `apps/web/public/vehicles/` and `apps/mobile/assets/vehicles/` — 1280×854 JPEG, ≈80–100 KB, lazy-loaded. Used on login portals, landing hero + showroom strip, customer vehicle showcase, vehicle cards and mobile home.
-- **Layout:** charcoal sidebar for every role (76px icon rail on tablets, 264px on desktop); command palette (⌘K / Ctrl+K); customer bottom navigation on phones with elevated Raise action; sticky wizard action bar; dialogs constrained to 90vh; tables scroll inside cards.
-- **Motion:** 100–240ms transitions only; no floating objects, neon glows or animated backgrounds; respects `prefers-reduced-motion`.
+  Light mode is the default; the theme toggle cross-fades colours in ~220ms and persists to `localStorage` (`evcare-theme`). `?theme=light|dark` overrides for previews. The sidebar (`--sidebar*`) follows the active theme: white panel in light mode, obsidian `#0B0F19` in dark mode.
+- **Typography:** Inter throughout (tight display tracking) · Noto Sans Tamil; `tabular-nums` on KPIs, timestamps and ticket IDs. Scale: hero 34–54px, page titles 24–30px, card titles 15–16px, body 14–16px.
+- **Geometry:** cards 12px (`rounded-xl`) · buttons 8–10px · badges 6–7px · hairline 1px borders · soft elevation shadows.
+- **Shell:** collapsible sidebar — **260px** expanded, **72px** icon rail collapsed (state persisted), sliding into a **slide-over drawer** on mobile and tablet; brand header, user pill (name · organisation · role badge), categorised Lucide nav and footer status widget (`Demo workspace · Local seed · Supabase-ready`); sticky **64px** top bar with command palette trigger (`Search complaint ID, title, vehicle… ⌘K`), language/region menu, dark/light toggle, notification bell with unread badge and avatar dropdown.
+- **Navigation:** Super Admin is grouped as **Platform** (Overview, Users, Manufacturers, Dealerships), **Operations** (My Vehicles, Complaints, Analytics, Notifications) and **Governance** (Audit Logs, System Settings). Customer, Dealership and Manufacturer workspaces keep their own categorised nav; customers also keep the phone bottom navigation with the elevated Raise action.
+- **Super Admin overview (`/app/admin`):** bento grid — page header, dismissible emergency banner, 4×2 KPI cards, 7/5 analytics row (Recharts **Platform Complaint Flow** with legend toggles + **System Vitals & Platform Health**), 8/4 operations row (**Critical Watchlist** with All / Emergency / SLA Breached / Escalated filter pills + **Recent Audit Trail** timeline).
+- **Motion:** 100–240ms transitions, subtle page-enter and route-progress line, hover-lift cards; no floating objects, neon glows or animated backgrounds; respects `prefers-reduced-motion`.
+- **Brand:** original geometric monogram (open care arc + motion chevron + 360° dot) on a teal tile, matching favicon and static splash (`#evcare-splash`) that fades out on mount.
+- **Photography:** 8 original studio images (7 Tata EV models + dark hero) in `apps/web/public/vehicles/` and `apps/mobile/assets/vehicles/` — 1280×854 JPEG, ≈80–100 KB, lazy-loaded.
 - **Languages:** English · தமிழ் · हिन्दी with Noto Sans Tamil.
 
 ---
@@ -318,7 +320,8 @@ node scripts/firebase-authorized-domains.mjs   # add production + localhost to F
 | `docs/DATABASE.md` | Migration-by-migration reference, all 21 statuses, business rules, indexes, analytics views |
 | `docs/GOOGLE_AUTH.md` | Firebase/Supabase/Google setup, flow diagram, env reference, troubleshooting table |
 | `docs/DEPLOYMENT.md` | Supabase, Firebase, Edge Functions, cron/webhooks, Netlify, mobile builds, post-deploy checklist, CI suggestions |
-| `artifacts/design/redesign/index.html` | Before/after screenshots of the redesign (26 captures) |
+| `artifacts/design/teal/index.html` | Design system v4 gallery — Super Admin overview (light / dark / collapsed / mobile drawer), login hub, landing and customer home |
+| `artifacts/design/redesign/index.html` | Earlier before/after screenshots of the automotive redesign (26 captures) |
 
 ---
 

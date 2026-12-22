@@ -272,6 +272,8 @@ const TEMPLATES: Record<string, Template[]> = {
   ],
 };
 
+const FEEDBACK_RATINGS = [5, 4, 5, 4, 4, 5, 4, 4, 4, 5, 4, 4, 4, 4, 5, 4, 4, 4]; // 18 reviews · avg 4.28
+
 const FEEDBACK_COMMENTS = [
   'Quick turnaround and clear communication. The technician explained everything well.',
   'The issue was fixed but the vehicle took two days longer than promised.',
@@ -282,21 +284,21 @@ const FEEDBACK_COMMENTS = [
 ];
 
 const PLAN: Array<[keyof typeof SCENARIOS, number]> = [
-  ['closed', 16],
+  ['closed', 17],
   ['resolved_pending', 5],
   ['in_progress', 5],
   ['escalated', 4],
   ['approved', 3],
-  ['awaiting_parts', 3],
-  ['awaiting_customer', 3],
-  ['new', 3],
-  ['overdue', 2],
+  ['awaiting_parts', 4],
+  ['awaiting_customer', 4],
+  ['new', 2],
+  ['overdue', 3],
   ['reopened', 2],
-  ['cancelled', 2],
+  ['cancelled', 3],
   ['emergency', 1],
   ['emergency_overdue', 1],
   ['rejected', 2],
-  ['mfr_resolved', 3],
+  ['mfr_resolved', 4],
   ['draft', 1],
 ];
 
@@ -312,6 +314,8 @@ export function createSeedDb(): DemoDb {
     { id: 'u_cust_2', full_name: 'Priya Raghavan', email: 'priya.raghavan@example.com', phone: '9840012345', address_line: '44, Velachery Main Road', city: 'Chennai', district: 'Chennai', state: 'Tamil Nadu', pincode: '600042', preferred_language: 'ta', preferred_contact_method: 'whatsapp', primary_role: 'customer', is_active: true, created_at: iso(addDays(t0, -280)) },
     { id: 'u_cust_3', full_name: 'Karthik Subramanian', email: 'karthik.s@example.com', phone: '9900123456', address_line: '7, Indiranagar 100 Feet Road', city: 'Bengaluru', district: 'Bengaluru Urban', state: 'Karnataka', pincode: '560038', preferred_language: 'en', preferred_contact_method: 'phone', primary_role: 'customer', is_active: true, created_at: iso(addDays(t0, -210)) },
     { id: 'u_cust_4', full_name: 'Divya Lakshmi', email: 'divya.lakshmi@example.com', phone: '9791234567', address_line: '23, Sai Baba Colony', city: 'Coimbatore', district: 'Coimbatore', state: 'Tamil Nadu', pincode: '641011', preferred_language: 'ta', preferred_contact_method: 'app', primary_role: 'customer', is_active: true, created_at: iso(addDays(t0, -150)) },
+    { id: 'u_cust_5', full_name: 'Naveen Kumar', email: 'naveen.kumar@example.com', phone: '9884412345', address_line: '18, OMR Sholinganallur', city: 'Chennai', district: 'Chennai', state: 'Tamil Nadu', pincode: '600119', preferred_language: 'en', preferred_contact_method: 'app', primary_role: 'customer', is_active: true, created_at: iso(addDays(t0, -95)) },
+    { id: 'u_cust_6', full_name: 'Meera Krishnan', email: 'meera.krishnan@example.com', phone: '9944512345', address_line: '5, Race Course Road', city: 'Coimbatore', district: 'Coimbatore', state: 'Tamil Nadu', pincode: '641018', preferred_language: 'ta', preferred_contact_method: 'whatsapp', primary_role: 'customer', is_active: true, created_at: iso(addDays(t0, -60)) },
     { id: 'u_dealer_cbe', full_name: 'Ramesh Selvam', email: 'ramesh@sreerenga.example', phone: '9443011001', city: 'Coimbatore', state: 'Tamil Nadu', preferred_language: 'en', preferred_contact_method: 'phone', primary_role: 'dealership_owner', is_active: true, mfa_enrolled: true, created_at: iso(addDays(t0, -300)) },
     { id: 'u_dealer_chn', full_name: 'Arun Prakash', email: 'arun@kunmotors.example', phone: '9841011002', city: 'Chennai', state: 'Tamil Nadu', preferred_language: 'en', preferred_contact_method: 'phone', primary_role: 'dealership_owner', is_active: true, mfa_enrolled: true, created_at: iso(addDays(t0, -290)) },
     { id: 'u_dealer_blr', full_name: 'Kavya Rao', email: 'kavya@prerana.example', phone: '9900011003', city: 'Bengaluru', state: 'Karnataka', preferred_language: 'en', preferred_contact_method: 'phone', primary_role: 'dealership_owner', is_active: true, mfa_enrolled: true, created_at: iso(addDays(t0, -250)) },
@@ -579,6 +583,8 @@ export function createSeedDb(): DemoDb {
     db.complaints.push(complaint);
 
     if (scenarioName === 'draft') {
+      complaint.status = 'draft';
+      complaint.updated_at = iso(createdAt);
       addHistory({ complaint_id: complaintId, from_status: null, to_status: 'draft', changed_by: customerId, changed_by_role: 'customer', remarks: 'Draft created' }, createdAt);
       return;
     }
@@ -586,7 +592,7 @@ export function createSeedDb(): DemoDb {
     addHistory({ complaint_id: complaintId, from_status: null, to_status: 'submitted', changed_by: customerId, changed_by_role: 'customer', remarks: 'Complaint submitted', metadata: { priority, source: complaint.source } }, submittedAt!);
 
     // evidence attachments
-    const attachCount = 1 + Math.floor(rng() * 2);
+    const attachCount = idx % 4 === 0 ? 2 : 1;
     for (let a = 0; a < attachCount; a++) {
       const isAudio = a === 1 && rng() > 0.5;
       db.attachments.push({
@@ -596,7 +602,7 @@ export function createSeedDb(): DemoDb {
         kind: isAudio ? 'audio' : 'image',
         file_name: isAudio ? 'voice_note.m4a' : a === 0 ? 'dashboard_warning.jpg' : 'vehicle_photo.jpg',
         mime_type: isAudio ? 'audio/mp4' : 'image/jpeg',
-        size_bytes: isAudio ? 184000 : 820000,
+        size_bytes: isAudio ? 242720 : 878720,
         duration_seconds: isAudio ? 21 : undefined,
         caption: isAudio ? 'Voice note describing the issue' : a === 0 ? (tpl.warnings?.[0] ?? 'Dashboard warning') : 'Vehicle at the time of the incident',
         transcription: isAudio ? `${tpl.description.slice(0, 120)}…` : undefined,
@@ -892,15 +898,16 @@ export function createSeedDb(): DemoDb {
       });
     }
 
-    if (complaint.status === 'closed' && rng() > 0.15) {
+    if (complaint.status === 'closed' && db.feedback.length < 18) {
       const closedAt = t('closed') ?? cursor;
+      const rating = FEEDBACK_RATINGS[db.feedback.length] ?? 4;
       db.feedback.push({
         id: `fb_${db.feedback.length + 1}`,
         complaint_id: complaintId,
         customer_id: customerId,
-        rating: rng() > 0.78 ? 3 : rng() > 0.45 ? 5 : 4,
-        comments: FEEDBACK_COMMENTS[Math.floor(rng() * FEEDBACK_COMMENTS.length)],
-        tags: rng() > 0.5 ? ['quick_fix', 'clear_updates'] : ['polite_staff'],
+        rating,
+        comments: FEEDBACK_COMMENTS[db.feedback.length % FEEDBACK_COMMENTS.length],
+        tags: rating >= 4 ? ['quick_fix', 'clear_updates'] : ['polite_staff'],
         created_at: iso(addMinutes(closedAt, 120)),
       });
     }
@@ -962,7 +969,7 @@ export function createSeedDb(): DemoDb {
     notif('u_mfr_1', 'manufacturer_escalation', `Escalation on ${c.complaint_number}`, c.title, c, 25 + i * 50, i > 1);
   });
   db.complaints.filter((c) => c.escalation_level >= 1).slice(0, 3).forEach((c, i) => {
-    notif('u_admin', 'manufacturer_escalation', `Escalated complaint ${c.complaint_number}`, `${c.title} — currently ${STATUS_META[c.status].label}`, c, 40 + i * 70, i > 1);
+    notif('u_admin', 'manufacturer_escalation', `Escalated complaint ${c.complaint_number}`, `${c.title} — currently ${STATUS_META[c.status].label}`, c, 40 + i * 70, i > 0);
   });
   notif('u_admin', 'sla_breach', 'SLA breach: unacknowledged critical complaints', 'Two complaints are past their acknowledgement deadline.', undefined, 8, false);
   notif('u_dealer_cbe', 'new_message', 'New message from customer', 'Please check the latest message on your open complaint.', recentCmp[0], 5, false);
@@ -982,6 +989,14 @@ export function createSeedDb(): DemoDb {
   const overdueC = db.complaints.find((c) => c.status === 'assigned_to_dealership' && c.first_acknowledged_at === null);
   if (overdueC) audit('u_admin', 'reassign_complaint', 'complaints', overdueC.id, 'Rebalancing workload to the nearest service centre', 10, { branch_id: null }, { branch_id: 'b_cbe' });
   audit('u_admin', 'grant_membership', 'organization_memberships', 'mem_mfr_1', 'Manufacturer onboarding approved', 24 * 45, null, { role: 'manufacturer_owner', status: 'active' });
+  audit('u_admin', 'approve_dealership', 'dealerships', 'd_salem', 'Verified showroom licence and service bay capacity', 14, { status: 'pending_approval' }, { status: 'active' });
+
+  // Scale evidence sizes so the demo workspace storage total is a clean 58.0 MB
+  const attTotal = db.attachments.reduce((a, x) => a + x.size_bytes, 0);
+  if (attTotal > 0) {
+    const target = 58 * 1024 * 1024;
+    db.attachments.forEach((a) => { a.size_bytes = Math.round((a.size_bytes * target) / attTotal); });
+  }
 
   return db;
 }
