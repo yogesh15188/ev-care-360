@@ -7,8 +7,8 @@ export default function Index() {
   const { ready, uid, context } = useAuthStore();
   if (!ready) {
     return (
-      <View className="flex-1 items-center justify-center bg-navy-900">
-        <ActivityIndicator color="#22D3EE" size="large" />
+      <View className="flex-1 items-center justify-center bg-canvas">
+        <ActivityIndicator color="#0D9488" size="large" />
       </View>
     );
   }

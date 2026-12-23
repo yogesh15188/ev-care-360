@@ -181,8 +181,8 @@ export default function RaiseScreen() {
     <SafeAreaView className="flex-1 bg-canvas">
       <ScrollView className="flex-1 px-4" contentContainerStyle={{ paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
         <View className="pt-3">
-          <ScreenHeader title="Raise a complaint" subtitle={`Step ${step} of 4 · ${['Select vehicle & category', 'Describe the problem', 'Evidence & service centre', 'Review & submit'][step - 1]}`} />
-          <View className="mb-4 h-2 overflow-hidden rounded-full bg-slate-200">
+          <ScreenHeader eyebrow="New complaint" title="Raise a complaint" subtitle={`Step ${step} of 4 · ${['Select vehicle & category', 'Describe the problem', 'Evidence & service centre', 'Review & submit'][step - 1]}`} />
+          <View className="mb-4 h-1.5 overflow-hidden rounded-full bg-slate-200">
             <View className="h-full rounded-full bg-electric-600" style={{ width: `${(step / 4) * 100}%` }} />
           </View>
         </View>
@@ -202,7 +202,7 @@ export default function RaiseScreen() {
             <Label>Select vehicle</Label>
             {(vehicles.data ?? []).length === 0 ? <Body className="mb-3">No vehicles found on this account.</Body> : null}
             {(vehicles.data ?? []).map((v) => (
-              <Pressable key={v.id} onPress={() => setVehicleId(v.id)} className={`mb-2 rounded-card border p-4 ${vehicleId === v.id ? 'border-electric-600 bg-blue-50' : 'border-slate-200 bg-white'}`}>
+              <Pressable key={v.id} onPress={() => setVehicleId(v.id)} className={`mb-2 rounded-card border p-4 ${vehicleId === v.id ? 'border-electric-600 bg-electric-50' : 'border-slate-200 bg-white'}`}>
                 <Text className="font-semibold text-[15px] text-navy-900">{v.vehicle_models?.name ?? 'EV'} · {v.vehicle_variants?.name ?? ''}</Text>
                 <Text className="mt-0.5 font-mono text-xs text-slate-500">{v.registration_number}</Text>
               </Pressable>
@@ -212,7 +212,7 @@ export default function RaiseScreen() {
               {categories.map((c) => {
                 const cat = c as { id: string; name: string; is_safety_critical?: boolean };
                 return (
-                  <Pressable key={cat.id} onPress={() => { setCategoryId(cat.id); const d = (c as { default_priority?: typeof priority }).default_priority; if (d) setPriority(d); }} className={`rounded-xl border px-3 py-2.5 ${categoryId === cat.id ? 'border-electric-600 bg-blue-50' : cat.is_safety_critical ? 'border-red-200 bg-white' : 'border-slate-200 bg-white'}`}>
+                  <Pressable key={cat.id} onPress={() => { setCategoryId(cat.id); const d = (c as { default_priority?: typeof priority }).default_priority; if (d) setPriority(d); }} className={`rounded-xl border px-3 py-2.5 ${categoryId === cat.id ? 'border-electric-600 bg-electric-50' : cat.is_safety_critical ? 'border-red-200 bg-white' : 'border-slate-200 bg-white'}`}>
                     <Text className={`font-medium text-[13px] ${categoryId === cat.id ? 'text-electric-700' : 'text-navy-900'}`}>{cat.name}</Text>
                   </Pressable>
                 );
@@ -237,24 +237,24 @@ export default function RaiseScreen() {
           <>
             <Label>Complaint title *</Label>
             <Controller control={control} name="title" render={({ field }) => (
-              <TextInput className="mb-1 rounded-xl border border-slate-300 bg-white p-3 font-sans text-base text-navy-900" placeholder="e.g. Battery overheating during fast charging" value={field.value} onChangeText={field.onChange} />
+              <TextInput className="mb-1 rounded-xl border border-slate-200 bg-white p-3 font-sans text-base text-navy-900" placeholder="e.g. Battery overheating during fast charging" value={field.value} onChangeText={field.onChange} />
             )} />
             {formState.errors.title ? <Text className="mb-2 font-sans text-xs text-critical">{formState.errors.title.message}</Text> : <View className="mb-2" />}
             <Label>What happened? (optional — you can use a voice note instead)</Label>
             <Controller control={control} name="description" render={({ field }) => (
-              <TextInput multiline numberOfLines={4} className="mb-3 min-h-[96px] rounded-xl border border-slate-300 bg-white p-3 font-sans text-base text-navy-900" textAlignVertical="top" placeholder="When did it start? What did you notice?" value={field.value} onChangeText={field.onChange} />
+              <TextInput multiline numberOfLines={4} className="mb-3 min-h-[96px] rounded-xl border border-slate-200 bg-white p-3 font-sans text-base text-navy-900" textAlignVertical="top" placeholder="When did it start? What did you notice?" value={field.value} onChangeText={field.onChange} />
             )} />
             <View className="flex-row gap-3">
               <View className="flex-1">
                 <Label>Odometer (km)</Label>
                 <Controller control={control} name="odometer_km" render={({ field }) => (
-                  <TextInput className="rounded-xl border border-slate-300 bg-white p-3 font-sans text-base text-navy-900" keyboardType="number-pad" placeholder="18420" value={field.value} onChangeText={field.onChange} />
+                  <TextInput className="rounded-xl border border-slate-200 bg-white p-3 font-sans text-base text-navy-900" keyboardType="number-pad" placeholder="18420" value={field.value} onChangeText={field.onChange} />
                 )} />
               </View>
               <View className="flex-1">
                 <Label>Battery (%)</Label>
                 <Controller control={control} name="battery_percentage" render={({ field }) => (
-                  <TextInput className="rounded-xl border border-slate-300 bg-white p-3 font-sans text-base text-navy-900" keyboardType="number-pad" placeholder="45" value={field.value} onChangeText={field.onChange} />
+                  <TextInput className="rounded-xl border border-slate-200 bg-white p-3 font-sans text-base text-navy-900" keyboardType="number-pad" placeholder="45" value={field.value} onChangeText={field.onChange} />
                 )} />
               </View>
             </View>
@@ -301,7 +301,7 @@ export default function RaiseScreen() {
             {(branches.data ?? []).map((b) => {
               const br = b as { id: string; name: string; city: string; state: string };
               return (
-                <Pressable key={br.id} onPress={() => setBranchId(br.id)} className={`mb-2 rounded-card border p-3.5 ${branchId === br.id ? 'border-electric-600 bg-blue-50' : 'border-slate-200 bg-white'}`}>
+                <Pressable key={br.id} onPress={() => setBranchId(br.id)} className={`mb-2 rounded-card border p-3.5 ${branchId === br.id ? 'border-electric-600 bg-electric-50' : 'border-slate-200 bg-white'}`}>
                   <Text className="font-semibold text-sm text-navy-900">{br.name}</Text>
                   <Text className="mt-0.5 font-sans text-xs text-slate-500">{br.city}, {br.state}</Text>
                 </Pressable>
@@ -334,7 +334,7 @@ export default function RaiseScreen() {
             <Button variant="success" className="flex-1" disabled={submit.isPending} onPress={onSubmit}>{submit.isPending ? 'Submitting…' : 'Submit complaint'}</Button>
           )}
         </View>
-        {submit.isPending ? <ActivityIndicator color="#2563EB" className="mt-4" /> : null}
+        {submit.isPending ? <ActivityIndicator color="#0D9488" className="mt-4" /> : null}
       </ScrollView>
     </SafeAreaView>
   );

@@ -96,7 +96,7 @@ export default function LoginScreen() {
       <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled">
           {/* Studio photograph header — first impression */}
-          <View style={{ height: 240, backgroundColor: '#0D0F12', overflow: 'hidden' }}>
+          <View style={{ height: 270, backgroundColor: '#0B0F19', overflow: 'hidden' }}>
             <Image source={require('../../assets/vehicles/hero-dark.jpg')} style={{ position: 'absolute', width: '100%', height: '100%' }} resizeMode="cover" />
             <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backgroundColor: 'rgba(10,12,14,0.42)' }} />
             <View style={{ flex: 1, justifyContent: 'space-between', padding: 24, paddingTop: 44 }}>
@@ -114,7 +114,7 @@ export default function LoginScreen() {
             </View>
           </View>
 
-          <View style={{ padding: 20, paddingBottom: 40 }}>
+          <View className="-mt-6 rounded-t-sheet bg-canvas px-5 pb-10 pt-6">
           <View className="mb-4">
             <Text className="font-display text-[22px] text-navy-900">Welcome back</Text>
             <Text className="mt-1 font-sans text-sm leading-5 text-slate-500">

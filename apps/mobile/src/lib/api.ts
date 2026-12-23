@@ -50,6 +50,7 @@ export interface ComplaintRow {
   sla_resolve_due_at: string | null;
   first_acknowledged_at: string | null;
   resolution_summary: string | null;
+  resolved_at?: string | null;
   created_at: string;
   updated_at: string;
   complaints_categories?: { name: string } | null;
