@@ -3,7 +3,7 @@ import analytics from '@react-native-firebase/analytics';
 import crashlytics from '@react-native-firebase/crashlytics';
 import messaging from '@react-native-firebase/messaging';
 import { Platform } from 'react-native';
-import { supabase } from './supabase';
+import { isDemoMode, supabase } from './supabase';
 
 export type AuthUser = FirebaseAuthTypes.User;
 
@@ -28,7 +28,8 @@ export async function sendPasswordReset(email: string) {
 export async function signInWithGoogle(idToken: string, accessToken?: string | null) {
   const credential = auth.GoogleAuthProvider.credential(idToken, accessToken ?? undefined);
   const result = await auth().signInWithCredential(credential);
-  await ensureProfile(result.user);
+  // In demo builds Supabase is not configured: keep the real Firebase identity and map it locally.
+  if (!isDemoMode) await ensureProfile(result.user);
   return result.user;
 }
 

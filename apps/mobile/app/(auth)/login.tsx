@@ -17,6 +17,7 @@ export default function LoginScreen() {
   const router = useRouter();
   const refreshContext = useAuthStore((s) => s.refreshContext);
   const signInDemo = useAuthStore((s) => s.signInDemo);
+  const signInLocalGoogle = useAuthStore((s) => s.signInLocalGoogle);
   const [mode, setMode] = useState<Mode>('email');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -34,6 +35,35 @@ export default function LoginScreen() {
       router.replace(roleHome(ctx?.role) as never);
     } catch (e) {
       Alert.alert('Demo sign-in failed', e instanceof Error ? e.message : 'Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const googleLive = async () => {
+    setBusy(true);
+    try {
+      const webClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
+      if (!webClientId || /xxxx|000000000000/.test(webClientId)) {
+        throw new Error('Google client ID is not configured for this build yet.');
+      }
+      GoogleSignin.configure({ webClientId, iosClientId: process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID, offlineAccess: false });
+      await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
+      const res = await GoogleSignin.signIn();
+      const idToken = (res as { data?: { idToken?: string | null }; idToken?: string | null }).data?.idToken ?? (res as { idToken?: string | null }).idToken;
+      if (!idToken) throw new Error('Google Sign-In did not return an ID token');
+      const user = await signInWithGoogle(idToken);
+      if (isDemoMode) {
+        await signInLocalGoogle({ uid: user.uid, displayName: user.displayName, email: user.email });
+        const ctx = useAuthStore.getState().context;
+        router.replace(roleHome(ctx?.role) as never);
+      } else {
+        await finish();
+      }
+    } catch (err) {
+      const code = (err as { code?: string }).code;
+      if (code === statusCodes.SIGN_IN_CANCELLED || code === statusCodes.IN_PROGRESS) return;
+      Alert.alert('Google sign-in failed', err instanceof Error ? err.message : 'Please try again.');
     } finally {
       setBusy(false);
     }
@@ -126,8 +156,16 @@ export default function LoginScreen() {
                     </Pressable>
                   ))}
                 </View>
-                <Text className="mt-4 font-sans text-[11px] leading-4 text-slate-400">
-                  Email, mobile OTP and Google sign-in activate automatically once Supabase and a real google-services.json are configured.
+                <Pressable
+                  disabled={busy}
+                  onPress={googleLive}
+                  className="mt-4 h-12 flex-row items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white active:bg-slate-50"
+                >
+                  <Text style={{ fontWeight: '700', fontSize: 16, color: '#0F172A' }}>G</Text>
+                  <Text className="font-semibold text-[15px] text-navy-900">{busy ? 'Signing in…' : 'Continue with Google'}</Text>
+                </Pressable>
+                <Text className="mt-3 font-sans text-[11px] leading-4 text-slate-400">
+                  Google sign-in uses your real Firebase identity and opens the demo customer workspace until Supabase is configured.
                 </Text>
               </View>
             ) : (
@@ -206,28 +244,8 @@ export default function LoginScreen() {
 
             <Pressable
               className="h-12 flex-row items-center justify-center gap-2 rounded-2xl border border-slate-300"
-              onPress={() =>
-                run(async () => {
-                  // Native Google Sign-In (dev build) → Firebase credential → Supabase ID token.
-                  GoogleSignin.configure({
-                    webClientId: process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID,
-                    iosClientId: process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID,
-                    offlineAccess: false,
-                  });
-                  await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
-                  try {
-                    const res = await GoogleSignin.signIn();
-                    const idToken = res.data?.idToken ?? (res as { idToken?: string }).idToken;
-                    if (!idToken) throw new Error('Google Sign-In did not return an ID token');
-                    await signInWithGoogle(idToken);
-                  } catch (err) {
-                    const code = (err as { code?: string }).code;
-                    if (code === statusCodes.SIGN_IN_CANCELLED) return;
-                    if (code === statusCodes.IN_PROGRESS) return;
-                    throw err;
-                  }
-                })
-              }
+              disabled={busy}
+              onPress={googleLive}
             >
               <Mail color="#0F172A" size={18} />
               <Text className="font-semibold text-[15px] text-navy-900">Continue with Google</Text>
